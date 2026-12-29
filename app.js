@@ -23,7 +23,7 @@ const defaultSettings = {
   seoTitle: "محمص جوز ولوز - رام الله",
   seoDescription: "محمص جوز ولوز في رام الله، فلسطين | مكسرات محمصة، حلويات، كاندي، مشروبات وشيبس وعروض يومية.",
   seoKeywords: "محمص جوز ولوز, مكسرات رام الله, حلويات, كاندي, شيبس, مشروبات",
-  customUrl: "https://www.jozwaloz.ps/",
+  customUrl: "https://aldeekameer-create.github.io/khaled-flowers-preview/",
   branch1Name: "الفرع الأول",
   branch1Address: "",
   branch1Phone: "",

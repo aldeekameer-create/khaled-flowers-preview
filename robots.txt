@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.jozwaloz.ps/sitemap.xml
+Sitemap: https://aldeekameer-create.github.io/khaled-flowers-preview/sitemap.xml
