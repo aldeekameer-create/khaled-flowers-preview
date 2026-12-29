@@ -92,7 +92,16 @@ function loadSettings() {
 function loadProducts() {
   try {
     const saved = localStorage.getItem(PRODUCTS_KEY);
-    if (saved) return JSON.parse(saved);
+    if (saved) {
+      const stored = JSON.parse(saved).map(product => {
+        if (product.category === "مكسرات" && product.id === "nuts-1") {
+          return { ...product, weightEnabled:true, pricePerKg:Number(product.pricePerKg || product.price) };
+        }
+        return product;
+      });
+      localStorage.setItem(PRODUCTS_KEY, JSON.stringify(stored));
+      return stored;
+    }
   } catch (_) {}
   localStorage.setItem(PRODUCTS_KEY, JSON.stringify(seedProducts));
   return seedProducts;
@@ -102,6 +111,7 @@ function saveProducts() {
   localStorage.setItem(PRODUCTS_KEY, JSON.stringify(products));
   renderProducts();
   renderAdminProducts();
+  renderTicker();
 }
 
 function escapeHTML(value) {
@@ -152,6 +162,20 @@ function renderBranchOptions() {
   select.innerHTML = `<option value="">اختر أقرب فرع</option>` + branches.map((branch, index) =>
     `<option value="${index}">${escapeHTML(branch.name)}${branch.address ? ` — ${escapeHTML(branch.address)}` : ""}</option>`
   ).join("");
+}
+
+function renderTicker() {
+  const track = document.getElementById("tickerTrack");
+  if (!track) return;
+  const active = products.filter(product => product.inStock);
+  const offers = active.length ? active : products;
+  const items = offers.map(product => {
+    const price = product.category === "مكسرات" && product.weightEnabled
+      ? `${Number(product.pricePerKg || product.price).toLocaleString("ar")} شيكل للكغم`
+      : `${Number(product.price).toLocaleString("ar")} شيكل`;
+    return `<span>${escapeHTML(product.name)} — ${price}</span><i>•</i>`;
+  }).join("");
+  track.innerHTML = items + items;
 }
 
 function renderCategories() {
@@ -862,5 +886,6 @@ document.addEventListener("keydown", event => {
 applySettings();
 renderCategories();
 renderProducts();
+renderTicker();
 updateCart();
 trackVisit();

@@ -99,8 +99,19 @@ img { display: block; max-width: 100%; }
 .hero-price strong { color: var(--yellow); font-size: 16px; }
 
 .ticker { background: var(--orange); color: var(--brown-dark); overflow: hidden; }
-.ticker-track { min-height: 54px; max-width: 1180px; margin: auto; display: flex; align-items: center; justify-content: space-around; gap: 20px; font-size: 13px; font-weight: 800; white-space: nowrap; }
-.ticker-track i { font-style: normal; opacity: .6; }
+.ticker-track {
+  min-height: 54px; width: max-content; min-width: 200%;
+  display: flex; align-items: center; gap: 22px;
+  font-size: 13px; font-weight: 800; white-space: nowrap;
+  direction: rtl; animation: tickerRTL 32s linear infinite;
+}
+.ticker-track:hover { animation-play-state: paused; }
+.ticker-track i { font-style: normal; opacity: .65; }
+.ticker-track span { display: inline-flex; align-items: center; }
+@keyframes tickerRTL {
+  0% { transform: translateX(-38%); }
+  100% { transform: translateX(38%); }
+}
 
 .section-heading { display: flex; align-items: end; justify-content: space-between; margin-bottom: 28px; }
 .section-heading span { color: var(--orange); font-size: 12px; font-weight: 800; }

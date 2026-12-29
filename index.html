@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261229l">
+  <link rel="stylesheet" href="styles.css?v=20261229m">
 </head>
 <body>
   <header class="topbar">
@@ -54,12 +54,7 @@
     </section>
 
     <section class="ticker" aria-label="عروض سريعة">
-      <div class="ticker-track">
-        <span>سكر فضي — 2 شيكل</span><i>•</i>
-        <span>عصير أرضي — 1.5 شيكل</span><i>•</i>
-        <span>شوكلاته عمار — 1 شيكل</span><i>•</i>
-        <span>الاصبع — 1.5 شيكل</span>
-      </div>
+      <div class="ticker-track" id="tickerTrack"></div>
     </section>
 
     <section class="categories section" id="categories">
@@ -281,6 +276,6 @@
       document.documentElement.dataset.siteError = `${event.message} @ ${event.filename}:${event.lineno}`;
     });
   </script>
-  <script src="app.js?v=20261229l"></script>
+  <script src="app.js?v=20261229m"></script>
 </body>
 </html>
