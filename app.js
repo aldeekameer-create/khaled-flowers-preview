@@ -20,7 +20,7 @@ const defaultSettings = {
   logoImage: "assets/nuts-logo-real.jpg",
   whatsapp: "97059XXXXXXX",
   facebook: "https://www.facebook.com/profile.php?id=61576425305292&locale=ar_AR",
-  seoTitle: "محمص جوز ولوز - رام الله، فلسطين",
+  seoTitle: "محمص جوز ولوز - رام الله",
   seoDescription: "محمص جوز ولوز في رام الله، فلسطين | مكسرات محمصة، حلويات، كاندي، مشروبات وشيبس وعروض يومية.",
   seoKeywords: "محمص جوز ولوز, مكسرات رام الله, حلويات, كاندي, شيبس, مشروبات",
   customUrl: "https://www.jozwaloz.ps/",
