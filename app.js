@@ -4,43 +4,43 @@ const PRODUCTS_KEY = "nuts_sweets_products";
 
 const seedProducts = [
   {
-    id: "nuts-1",
-    name: "خلطة مكسرات ملكية",
-    price: 30,
-    category: "مكسرات",
-    description: "جوز ولوز وفستق وخلطة محمصة طازجة",
-    image: "assets/nuts-hero.jpg",
-    badge: "الأكثر طلباً",
-    inStock: true
-  },
-  {
-    id: "nuts-2",
+    id: "offer-1",
     name: "سكر فضي",
     price: 2,
     category: "كاندي وحلويات",
-    description: "باكيت سكر فاضي، عرض خاص",
-    image: "assets/candy.jpg",
-    badge: "عرض 2 شيكل",
+    description: "الباكيت بسعر عرض",
+    image: "assets/nuts-close.jpg",
+    badge: "عرض المحل",
     inStock: true
   },
   {
-    id: "nuts-3",
-    name: "شوكلاتة مختارة",
-    price: 25,
-    category: "كاندي وحلويات",
-    description: "تشكيلة شوكولاتة بطعم غني ونكهة فاخرة",
-    image: "assets/chocolate.jpg",
-    badge: "",
-    inStock: true
-  },
-  {
-    id: "nuts-4",
-    name: "مشروبات باردة",
-    price: 8,
+    id: "offer-2",
+    name: "عصير أرضي",
+    price: 1.5,
     category: "مشروبات",
-    description: "مشروبات منعشة جاهزة للشرب",
+    description: "بالنكهتين، العرض من شيكلين إلى شيكل ونصف",
     image: "assets/candy.jpg",
-    badge: "عند الطلب",
+    badge: "عرض خاص",
+    inStock: true
+  },
+  {
+    id: "offer-3",
+    name: "شوكلاته عمار",
+    price: 1,
+    category: "كاندي وحلويات",
+    description: "الشوكولاتة فقط بشيكل واحد",
+    image: "assets/nuts-close.jpg",
+    badge: "عرض اليوم",
+    inStock: true
+  },
+  {
+    id: "offer-4",
+    name: "الاصبع",
+    price: 1.5,
+    category: "مشروبات",
+    description: "عرض الاصبع بسعر شيكل ونصف",
+    image: "assets/candy.jpg",
+    badge: "عرض المحل",
     inStock: true
   },
   {
@@ -75,7 +75,7 @@ function loadProducts() {
     const saved = localStorage.getItem(PRODUCTS_KEY);
     if (saved) {
       const stored = JSON.parse(saved);
-      if (stored.length && stored[0]?.name === "خلطة مكسرات ملكية") return stored;
+      if (stored.length && stored[0]?.id?.startsWith("offer-")) return stored;
     }
   } catch (error) {
     console.warn("تعذر قراءة بيانات المتجر", error);
