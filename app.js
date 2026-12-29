@@ -1,6 +1,7 @@
 const STORE_KEY = "mahmast_store_settings";
 const PRODUCTS_KEY = "mahmast_store_products";
 const ORDERS_KEY = "mahmast_store_orders";
+const ADMINS_KEY = "mahmast_store_admins";
 
 const defaultSettings = {
   storeName: "محمص جوز ولوز",
@@ -26,6 +27,14 @@ const defaultSettings = {
   branch3Name: "الفرع الثالث",
   branch3Address: "",
   branch3Phone: "",
+  branches: [
+    { id:"branch-main", name:"الفرع الأول", address:"", phone:"" },
+    { id:"branch-two", name:"الفرع الثاني", address:"", phone:"" },
+    { id:"branch-three", name:"الفرع الثالث", address:"", phone:"" }
+  ],
+  accounts: [
+    { id:"super-admin", username:"admin", password:"1234", role:"super", permissions:["all"] }
+  ],
   categoryNutsImage: "assets/nuts-main.jpg",
   categoryCandyImage: "assets/category-candy.jpg",
   categoryDrinksImage: "assets/category-drinks.jpg",
@@ -54,6 +63,7 @@ let settings = loadSettings();
 let products = loadProducts();
 let activeFilter = "الكل";
 let cart = {};
+let currentAdmin = null;
 
 function loadSettings() {
   try {
@@ -114,7 +124,11 @@ function applySettings() {
 }
 
 function getBranches() {
+  if (Array.isArray(settings.branches) && settings.branches.length) {
+    return settings.branches.filter(branch => branch.name);
+  }
   return [1, 2, 3].map(number => ({
+    id: `branch-${number}`,
     name: settings[`branch${number}Name`],
     address: settings[`branch${number}Address`],
     phone: settings[`branch${number}Phone`]
@@ -336,14 +350,22 @@ document.querySelectorAll("[data-close-admin]").forEach(element =>
 
 document.getElementById("loginForm").addEventListener("submit", event => {
   event.preventDefault();
-  if (document.getElementById("adminPassword").value === "1234") {
-    document.getElementById("adminLogin").classList.add("hidden");
-    document.getElementById("adminDashboard").classList.remove("hidden");
-    fillSettingsForm();
-    renderAdminProducts();
-  } else {
-    alert("كلمة المرور غير صحيحة");
+  const username = document.getElementById("adminUsername").value.trim();
+  const password = document.getElementById("adminPassword").value;
+  const accounts = Array.isArray(settings.accounts) ? settings.accounts : defaultSettings.accounts;
+  const account = accounts.find(item => item.username === username && item.password === password);
+  if (!account) {
+    alert("اسم المستخدم أو كلمة المرور غير صحيحة");
+    return;
   }
+  currentAdmin = account;
+  document.getElementById("adminLogin").classList.add("hidden");
+  document.getElementById("adminDashboard").classList.remove("hidden");
+  fillSettingsForm();
+  renderAdminProducts();
+  renderBranchesEditor();
+  renderAccountsEditor();
+  applyPermissionVisibility();
 });
 
 document.querySelectorAll("[data-admin-tab]").forEach(button => {
@@ -359,15 +381,16 @@ document.querySelectorAll("[data-admin-tab]").forEach(button => {
 
 function renderAdminProducts() {
   const container = document.getElementById("adminProducts");
+  const canEditProducts = hasPermission("products");
   container.innerHTML = products.map(product => `
     <article class="admin-row">
       <img src="${escapeHTML(product.image)}" alt="">
       <div><strong>${escapeHTML(product.name)}</strong><span>${Number(product.price).toLocaleString("ar")} شيكل • ${escapeHTML(product.category)}</span></div>
-      <div class="admin-actions">
+      ${canEditProducts ? `<div class="admin-actions">
         <button type="button" class="stock-toggle ${product.inStock ? "on" : ""}" data-stock="${escapeHTML(product.id)}" title="${product.inStock ? "متوفر" : "نفذت الكمية"}">${product.inStock ? "متوفر" : "نفذ"}</button>
         <button type="button" data-edit="${escapeHTML(product.id)}" title="تعديل">✎</button>
         <button type="button" data-delete="${escapeHTML(product.id)}" title="حذف">×</button>
-      </div>
+      </div>` : ""}
     </article>
   `).join("");
   container.querySelectorAll("[data-edit]").forEach(button =>
@@ -470,7 +493,221 @@ function fillSettingsForm() {
   Object.keys(defaultSettings).forEach(key => {
     if (form.elements[key]) form.elements[key].value = settings[key] || "";
   });
+  renderBranchesEditor();
+  renderAccountsEditor();
 }
+
+function hasPermission(permission) {
+  return currentAdmin?.role === "super" ||
+    currentAdmin?.permissions?.includes("all") ||
+    currentAdmin?.permissions?.includes(permission);
+}
+
+function applyPermissionVisibility() {
+  if (!currentAdmin) return;
+  document.getElementById("addProduct").style.display = hasPermission("products") ? "" : "none";
+  document.querySelector(".product-editor").style.display = hasPermission("products") ? "" : "none";
+  document.querySelector('[data-admin-tab="settings"]').style.display = hasPermission("site") ? "" : "none";
+  document.querySelector('[data-admin-tab="orders"]').style.display = hasPermission("orders") ? "" : "none";
+  document.querySelector(".admin-head-actions").style.display = hasPermission("site") ? "flex" : "flex";
+}
+
+function renderBranchesEditor() {
+  const container = document.getElementById("branchesEditor");
+  if (!container) return;
+  const branches = getBranches();
+  container.innerHTML = branches.map((branch, index) => `
+    <div class="branch-row" data-branch-row="${escapeHTML(branch.id || `branch-${index}`)}">
+      <input name="branchName" value="${escapeHTML(branch.name || "")}" placeholder="اسم الفرع">
+      <input name="branchAddress" value="${escapeHTML(branch.address || "")}" placeholder="عنوان الفرع">
+      <input name="branchPhone" value="${escapeHTML(branch.phone || "")}" placeholder="رقم واتساب الدولي">
+      <button type="button" data-delete-branch="${escapeHTML(branch.id || `branch-${index}`)}" aria-label="حذف الفرع">×</button>
+    </div>
+  `).join("");
+  container.querySelectorAll("[data-delete-branch]").forEach(button => {
+    button.addEventListener("click", () => {
+      if (!confirm("حذف هذا الفرع؟")) return;
+      button.closest(".branch-row")?.remove();
+      settings.branches = collectBranches();
+      renderBranchesEditor();
+      renderBranchOptions();
+    });
+  });
+}
+
+function collectBranches() {
+  return [...document.querySelectorAll(".branch-row")].map(row => ({
+    id: row.dataset.branchRow,
+    name: row.querySelector('[name="branchName"]').value.trim(),
+    address: row.querySelector('[name="branchAddress"]').value.trim(),
+    phone: row.querySelector('[name="branchPhone"]').value.trim()
+  })).filter(branch => branch.name);
+}
+
+document.getElementById("addBranch")?.addEventListener("click", () => {
+  const branches = collectBranches();
+  branches.push({ id:`branch-${Date.now()}`, name:"فرع جديد", address:"", phone:"" });
+  settings.branches = branches;
+  renderBranchesEditor();
+});
+
+function renderAccountsEditor() {
+  const container = document.getElementById("accountsEditor");
+  if (!container || currentAdmin?.role !== "super") {
+    if (container) container.innerHTML = '<p class="empty-state">إدارة المستخدمين متاحة للمدير العام فقط</p>';
+    return;
+  }
+  const accounts = Array.isArray(settings.accounts) ? settings.accounts : defaultSettings.accounts;
+  container.innerHTML = accounts.map(account => `
+    <div class="account-row" data-account-row="${escapeHTML(account.id)}">
+      <input name="accountUsername" value="${escapeHTML(account.username)}" placeholder="اسم المستخدم">
+      <input name="accountPassword" value="${escapeHTML(account.password)}" placeholder="كلمة المرور">
+      <select name="accountRole">
+        <option value="super" ${account.role === "super" ? "selected" : ""}>مدير عام</option>
+        <option value="sub" ${account.role !== "super" ? "selected" : ""}>مدير فرعي</option>
+      </select>
+      <div class="permission-checks">
+        ${["products","orders","site"].map(permission => `
+          <label><input type="checkbox" name="permission-${permission}" ${account.permissions?.includes("all") || account.permissions?.includes(permission) ? "checked" : ""}> ${permission === "products" ? "المنتجات" : permission === "orders" ? "الطلبات" : "تعديل الموقع"}</label>
+        `).join("")}
+      </div>
+      ${account.role === "super" ? "" : '<button type="button" data-delete-account="' + escapeHTML(account.id) + '">×</button>'}
+    </div>
+  `).join("");
+  container.querySelectorAll("[data-delete-account]").forEach(button =>
+    button.addEventListener("click", () => {
+      if (!confirm("حذف هذا المستخدم؟")) return;
+      settings.accounts = collectAccounts().filter(account => account.id !== button.dataset.deleteAccount);
+      renderAccountsEditor();
+    }));
+}
+
+function collectAccounts() {
+  return [...document.querySelectorAll(".account-row")].map(row => {
+    const role = row.querySelector('[name="accountRole"]').value;
+    const permissions = role === "super" ? ["all"] : ["products","orders","site"].filter(permission =>
+      row.querySelector(`[name="permission-${permission}"]`)?.checked);
+    return {
+      id: row.dataset.accountRow,
+      username: row.querySelector('[name="accountUsername"]').value.trim(),
+      password: row.querySelector('[name="accountPassword"]').value,
+      role,
+      permissions
+    };
+  }).filter(account => account.username && account.password);
+}
+
+document.getElementById("addAccount")?.addEventListener("click", () => {
+  const accounts = collectAccounts();
+  accounts.push({
+    id: `admin-${Date.now()}`,
+    username: "مدير جديد",
+    password: "1234",
+    role: "sub",
+    permissions: ["products"]
+  });
+  settings.accounts = accounts;
+  renderAccountsEditor();
+});
+
+let editMode = false;
+
+function openInlineEditor(key) {
+  const element = document.querySelector(`[data-direct-edit="${key}"]`);
+  if (!element) return;
+  const editor = document.getElementById("inlineEditor");
+  const title = document.getElementById("inlineEditorTitle");
+  const body = document.getElementById("inlineEditorBody");
+  const labels = {
+    storeName:"اسم المتجر",
+    storeSubtitle:"النص تحت اسم المتجر",
+    heroKicker:"عبارة فوق عنوان الرئيسية",
+    heroTitle:"عنوان الصفحة الرئيسية",
+    heroText:"وصف الصفحة الرئيسية",
+    heroImage:"صورة الصفحة الرئيسية",
+    aboutTitle:"عنوان قسم عن المحل",
+    aboutText:"نص قسم عن المحل",
+    aboutImage:"صورة قسم عن المحل",
+    logo:"شعار المتجر"
+  };
+  title.textContent = `تعديل ${labels[key] || "العنصر"}`;
+  const isImage = ["heroImage","logo","aboutImage"].includes(key);
+  const currentValue = isImage ? element.querySelector("img")?.src || element.src || "" : element.textContent.trim();
+  body.innerHTML = isImage ? `
+    <label>رابط الصورة
+      <input id="inlineValue" type="url" value="${escapeHTML(currentValue)}">
+    </label>
+    <label>أو رفع صورة من الجهاز
+      <input id="inlineFile" type="file" accept="image/*">
+    </label>
+    <button type="button" id="saveInlineElement">حفظ الصورة</button>
+  ` : `
+    <label>النص الجديد
+      ${key.includes("Title") ? `<textarea id="inlineValue" rows="3">${escapeHTML(currentValue)}</textarea>` : `<input id="inlineValue" value="${escapeHTML(currentValue)}">`}
+    </label>
+    <button type="button" id="saveInlineElement">حفظ التعديل</button>
+  `;
+  editor.classList.add("open");
+  editor.setAttribute("aria-hidden","false");
+  document.getElementById("saveInlineElement").addEventListener("click", async () => {
+    let value = document.getElementById("inlineValue").value.trim();
+    const file = document.getElementById("inlineFile");
+    if (isImage && file?.files[0]) value = await readFile(file.files[0]);
+    if (!value) return;
+    if (key === "heroImage") {
+      settings.heroImage = value;
+      document.getElementById("heroImage").src = value;
+    } else if (key === "logo") {
+      const img = element.querySelector("img");
+      if (img) img.src = value;
+      settings.logo = value;
+    } else if (key === "storeName") {
+      settings.storeName = value;
+      applySettings();
+    } else if (key === "storeSubtitle") {
+      settings.storeSubtitle = value;
+      applySettings();
+    } else if (key === "heroKicker") {
+      settings.heroKicker = value;
+      applySettings();
+    } else if (key === "heroTitle") {
+      settings.heroTitle = value;
+      applySettings();
+    } else if (key === "heroText") {
+      settings.heroText = value;
+      applySettings();
+    } else if (key === "aboutTitle") {
+      settings.aboutTitle = value;
+      applySettings();
+    } else if (key === "aboutText") {
+      settings.aboutText = value;
+      applySettings();
+    } else if (key === "aboutImage") {
+      settings.aboutImage = value;
+      document.getElementById("aboutImage").src = value;
+    }
+    localStorage.setItem(STORE_KEY, JSON.stringify(settings));
+    editor.classList.remove("open");
+  });
+}
+
+document.getElementById("editPageMode")?.addEventListener("click", () => {
+  editMode = !editMode;
+  document.body.classList.toggle("edit-mode", editMode);
+  document.getElementById("editPageMode").textContent = editMode ? "إنهاء التعديل" : "تعديل الصفحة مباشرة";
+});
+
+document.querySelectorAll("[data-direct-edit]").forEach(element => {
+  element.addEventListener("click", event => {
+    if (!editMode) return;
+    event.preventDefault();
+    event.stopPropagation();
+    openInlineEditor(element.dataset.directEdit);
+  });
+});
+
+document.getElementById("closeInlineEditor")?.addEventListener("click", () =>
+  document.getElementById("inlineEditor").classList.remove("open"));
 
 document.getElementById("settingsForm").addEventListener("submit", event => {
   event.preventDefault();
@@ -478,6 +715,8 @@ document.getElementById("settingsForm").addEventListener("submit", event => {
   Object.keys(defaultSettings).forEach(key => {
     if (data.get(key)) settings[key] = data.get(key).trim();
   });
+  settings.branches = collectBranches();
+  settings.accounts = collectAccounts();
   localStorage.setItem(STORE_KEY, JSON.stringify(settings));
   applySettings();
   alert("تم حفظ معلومات الموقع");

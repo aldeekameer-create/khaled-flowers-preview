@@ -46,6 +46,31 @@ img { display: block; max-width: 100%; }
 .header-cart b { width: 24px; height: 24px; border-radius: 50%; background: var(--yellow); color: var(--brown); display: grid; place-items: center; font-size: 12px; }
 .top-admin { height: 38px; border: 1px solid var(--line); border-radius: 9px; background: white; color: var(--brown); padding: 0 10px; cursor: pointer; font-size: 11px; font-weight: 800; }
 .top-admin:hover { background: var(--brown); color: white; }
+.admin-head-actions { display: flex; gap: 8px; }
+.admin-head-actions button { margin: 0; }
+#editPageMode { background: var(--orange); color: var(--brown-dark); }
+.edit-mode [data-direct-edit] { outline: 2px dashed var(--orange); outline-offset: 5px; cursor: pointer; position: relative; }
+.edit-mode [data-direct-edit]:hover { outline-style: solid; box-shadow: 0 0 0 5px rgba(243,154,26,.12); }
+.inline-editor {
+  position: fixed; z-index: 80; left: 18px; bottom: 18px;
+  width: min(360px, calc(100% - 36px)); max-height: 75vh; overflow-y: auto;
+  background: white; border: 1px solid var(--line); border-radius: 16px;
+  box-shadow: 0 22px 60px rgba(53,25,18,.22); display: none;
+}
+.inline-editor.open { display: block; }
+.inline-editor-head { height: 54px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); padding: 0 12px 0 16px; color: var(--brown); }
+.inline-editor-head button { width: 34px; height: 34px; border: 0; border-radius: 50%; background: #F4EFE5; cursor: pointer; }
+#inlineEditorBody { padding: 14px; }
+#inlineEditorBody label { display: block; font-size: 11px; font-weight: 800; color: #66584E; margin-bottom: 9px; }
+#inlineEditorBody input, #inlineEditorBody textarea { width: 100%; margin-top: 4px; border: 1px solid var(--line); border-radius: 8px; padding: 9px; }
+#inlineEditorBody button { width: 100%; height: 42px; border: 0; border-radius: 8px; background: var(--brown); color: white; cursor: pointer; }
+.branch-manager, .account-manager { grid-column: 1/-1; border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
+.branch-manager legend, .account-manager legend { color: var(--brown); font-weight: 900; }
+.branch-row, .account-row { display: grid; grid-template-columns: repeat(2, 1fr) auto; gap: 6px; align-items: end; border-bottom: 1px solid var(--line); padding: 8px 0; }
+.branch-row input, .account-row input, .account-row select { width: 100%; border: 1px solid var(--line); border-radius: 7px; padding: 8px; }
+.branch-row button, .account-row button { width: 36px; height: 36px; border: 0; border-radius: 7px; background: #F3E4DF; color: #985648; cursor: pointer; }
+.account-row { grid-template-columns: repeat(3, 1fr) auto; }
+.permission-checks { grid-column: 1/-1; display: flex; flex-wrap: wrap; gap: 8px; font-size: 10px; }
 .cart-icon { font-size: 12px; }
 
 .hero {

@@ -13,10 +13,10 @@
 <body>
   <header class="topbar">
     <a class="store-brand" href="#top" aria-label="الرئيسية">
-      <span class="brand-logo"><img src="assets/nuts-logo-real.jpg" alt="محمص جوز ولوز"></span>
+      <span class="brand-logo" data-direct-edit="logo"><img src="assets/nuts-logo-real.jpg" alt="محمص جوز ولوز"></span>
       <span>
-        <strong id="storeName">محمص جوز ولوز</strong>
-        <small id="storeSubtitle">مكسرات • حلويات • مشروبات • سناكات</small>
+        <strong id="storeName" data-direct-edit="storeName">محمص جوز ولوز</strong>
+        <small id="storeSubtitle" data-direct-edit="storeSubtitle">مكسرات • حلويات • مشروبات • سناكات</small>
       </span>
     </a>
     <nav class="main-nav" aria-label="التنقل">
@@ -35,9 +35,9 @@
   <main id="top">
     <section class="hero">
       <div class="hero-copy">
-        <span class="hero-kicker" id="heroKicker">اختيارات طازجة لكل مزاج</span>
-        <h1 id="heroTitle">أحلى لحظاتك تبدأ<br><em>من السناك</em></h1>
-        <p id="heroText">مكسرات محمصة، شوكولاتة، كاندي ومشروبات باردة والعروض الحالية من المحل.</p>
+        <span class="hero-kicker" id="heroKicker" data-direct-edit="heroKicker">اختيارات طازجة لكل مزاج</span>
+        <h1 id="heroTitle" data-direct-edit="heroTitle">أحلى لحظاتك تبدأ<br><em>من السناك</em></h1>
+        <p id="heroText" data-direct-edit="heroText">مكسرات محمصة، شوكولاتة، كاندي ومشروبات باردة والعروض الحالية من المحل.</p>
         <div class="hero-actions">
           <a class="primary-action" href="#shop">تسوق الآن <span>←</span></a>
           <a class="secondary-action" href="#categories">استكشف الأقسام</a>
@@ -45,7 +45,7 @@
       </div>
       <div class="hero-product">
         <div class="hero-sun"></div>
-        <img id="heroImage" src="assets/nuts-main.jpg" alt="مكسرات المحل">
+        <img id="heroImage" src="assets/nuts-main.jpg" alt="مكسرات المحل" data-direct-edit="heroImage">
         <span class="hero-price" id="heroPrice">عرض اليوم<br><strong>من 1 شيكل</strong></span>
       </div>
     </section>
@@ -93,13 +93,13 @@
 
     <section class="about section" id="about">
       <div class="about-media">
-        <img id="aboutImage" src="assets/nuts-main.jpg" alt="مكسرات المحل">
+        <img id="aboutImage" src="assets/nuts-main.jpg" alt="مكسرات المحل" data-direct-edit="aboutImage">
         <div class="about-badge"><strong>963+</strong><span>متابع على فيسبوك</span></div>
       </div>
       <div class="about-copy">
         <span>محمص جوز ولوز</span>
-        <h2 id="aboutTitle">كل السناكات اللي بتحبها<br>بمكان واحد</h2>
-        <p id="aboutText">مكسرات وكاندي ومشروبات وشيبس وعروض يومية، جاهزين نستقبلكم في رام الله.</p>
+        <h2 id="aboutTitle" data-direct-edit="aboutTitle">كل السناكات اللي بتحبها<br>بمكان واحد</h2>
+        <p id="aboutText" data-direct-edit="aboutText">مكسرات وكاندي ومشروبات وشيبس وعروض يومية، جاهزين نستقبلكم في رام الله.</p>
         <div class="about-info">
           <div><small>الموقع</small><strong>رام الله، فلسطين</strong></div>
           <div><small>ساعات العمل</small><strong>يومياً 9 صباحاً - 10 مساءً</strong></div>
@@ -163,9 +163,10 @@
       <section id="adminLogin" class="admin-login">
         <div class="lock-mark">إدارة</div>
         <h2>لوحة التحكم</h2>
-        <p>كلمة المرور افتراضياً: 1234</p>
+        <p>الحساب الافتراضي: admin — كلمة المرور: 1234</p>
         <form id="loginForm">
-          <input id="adminPassword" type="password" inputmode="numeric" placeholder="كلمة المرور" required>
+          <input id="adminUsername" placeholder="اسم المستخدم" autocomplete="username" required>
+          <input id="adminPassword" type="password" placeholder="كلمة المرور" autocomplete="current-password" required>
           <button type="submit">دخول</button>
         </form>
       </section>
@@ -173,7 +174,10 @@
       <section id="adminDashboard" class="admin-dashboard hidden">
         <div class="admin-head">
           <div><span>لوحة التحكم</span><h2>إدارة المتجر</h2></div>
-          <button id="addProduct" type="button">+ إضافة منتج</button>
+          <div class="admin-head-actions">
+            <button id="editPageMode" type="button">تعديل الصفحة مباشرة</button>
+            <button id="addProduct" type="button">+ إضافة منتج</button>
+          </div>
         </div>
         <div class="admin-tabs">
           <button class="active" type="button" data-admin-tab="products">المنتجات</button>
@@ -228,6 +232,16 @@
             <label>صورة قسم الحلوى<input name="categoryCandyImage" type="url"></label>
             <label>صورة قسم المشروبات<input name="categoryDrinksImage" type="url"></label>
             <label>صورة قسم الشيبس<input name="categoryChipsImage" type="url"></label>
+            <fieldset class="branch-manager">
+              <legend>الفروع</legend>
+              <div id="branchesEditor"></div>
+              <button id="addBranch" type="button" class="secondary">+ إضافة فرع</button>
+            </fieldset>
+            <fieldset class="account-manager">
+              <legend>المستخدمون والصلاحيات</legend>
+              <div id="accountsEditor"></div>
+              <button id="addAccount" type="button" class="secondary">+ إضافة مدير فرعي</button>
+            </fieldset>
             <label>الفرع 1 - الاسم<input name="branch1Name" placeholder="الفرع الرئيسي"></label>
             <label>الفرع 1 - العنوان<input name="branch1Address"></label>
             <label>الفرع 1 - واتساب<input name="branch1Phone" placeholder="97059XXXXXXX"></label>
@@ -245,10 +259,18 @@
   </div>
 
   <button class="admin-entry" id="adminEntry" type="button" aria-label="إدارة المحل">إدارة</button>
-  <script src="app.js?v=20261229e"></script>
+  <div class="inline-editor" id="inlineEditor" aria-hidden="true">
+    <div class="inline-editor-head">
+      <strong id="inlineEditorTitle">تعديل العنصر</strong>
+      <button id="closeInlineEditor" type="button" aria-label="إغلاق">×</button>
+    </div>
+    <div id="inlineEditorBody"></div>
+  </div>
   <script>
-    document.getElementById("heroImage").src = "assets/nuts-main.jpg";
-    document.getElementById("aboutImage").src = "assets/nuts-main.jpg";
+    window.addEventListener("error", event => {
+      document.documentElement.dataset.siteError = `${event.message} @ ${event.filename}:${event.lineno}`;
+    });
   </script>
+  <script src="app.js?v=20261229i"></script>
 </body>
 </html>
