@@ -58,7 +58,16 @@ let cart = {};
 function loadSettings() {
   try {
     const saved = localStorage.getItem(STORE_KEY);
-    return saved ? { ...defaultSettings, ...JSON.parse(saved) } : defaultSettings;
+    if (saved) {
+      const stored = { ...defaultSettings, ...JSON.parse(saved) };
+      if (stored.heroImage === "assets/offer-sugar-real.jpg") {
+        stored.heroImage = "assets/nuts-main.jpg";
+      }
+      if (stored.aboutImage === "assets/offer-juice-real.jpg") {
+        stored.aboutImage = "assets/nuts-main.jpg";
+      }
+      return stored;
+    }
   } catch (_) {
     return defaultSettings;
   }
