@@ -4,7 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#FFF8E8">
-  <title>محمص جوز ولوز</title>
+  <meta name="description" id="seoDescription" content="مكسرات محمصة، حلويات، كاندي، مشروبات وشيبس وعروض يومية من محمص جوز ولوز.">
+  <meta name="keywords" id="seoKeywords" content="محمص جوز ولوز, مكسرات رام الله, حلويات, كاندي, شيبس, مشروبات">
+  <link rel="canonical" id="seoCanonical" href="https://aldeekameer-create.github.io/khaled-flowers-preview/">
+  <title id="seoTitle">محمص جوز ولوز | مكسرات وحلويات في رام الله</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -178,6 +181,7 @@
             <button id="editPageMode" type="button">تعديل الصفحة مباشرة</button>
             <button id="addProduct" type="button">+ إضافة منتج</button>
           </div>
+          <div class="dashboard-stats" id="dashboardStats"></div>
         </div>
         <div class="admin-tabs">
           <button class="active" type="button" data-admin-tab="products">المنتجات</button>
@@ -190,6 +194,8 @@
             <input type="hidden" name="id">
             <label>اسم المنتج<input name="name" required></label>
             <label>السعر<input name="price" type="number" min="0" step="0.5" required></label>
+            <label>سعر الكيلو (للمكسرات)<input name="pricePerKg" type="number" min="0" step="0.5" placeholder="مثال: 25"></label>
+            <label class="check-inline"><input name="weightEnabled" type="checkbox"> تفعيل الشراء بالكيلو أو المبلغ</label>
             <label>القسم
               <select name="category" required>
                 <option>مكسرات</option>
@@ -217,6 +223,10 @@
           <form id="settingsForm" class="settings-editor">
             <label>اسم المتجر<input name="storeName"></label>
             <label>النص تحت الاسم<input name="storeSubtitle"></label>
+            <label>اسم الموقع في Google<input name="seoTitle"></label>
+            <label>وصف ظهور الموقع في Google<textarea name="seoDescription" rows="2"></textarea></label>
+            <label>كلمات البحث<input name="seoKeywords"></label>
+            <label>رابط الموقع أو النطاق المخصص<input name="customUrl" type="url"></label>
             <label>عبارة صغيرة أعلى الصفحة<input name="heroKicker"></label>
             <label>عنوان الصفحة الرئيسية<input name="heroTitle"></label>
             <label>نص الصفحة الرئيسية<textarea name="heroText" rows="3"></textarea></label>
@@ -271,6 +281,6 @@
       document.documentElement.dataset.siteError = `${event.message} @ ${event.filename}:${event.lineno}`;
     });
   </script>
-  <script src="app.js?v=20261229i"></script>
+  <script src="app.js?v=20261229j"></script>
 </body>
 </html>

@@ -48,6 +48,11 @@ img { display: block; max-width: 100%; }
 .top-admin:hover { background: var(--brown); color: white; }
 .admin-head-actions { display: flex; gap: 8px; }
 .admin-head-actions button { margin: 0; }
+.dashboard-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 4px 0 12px; }
+.dashboard-stat { border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: #FFFDF8; }
+.dashboard-stat span, .dashboard-stat strong { display: block; }
+.dashboard-stat span { color: var(--muted); font-size: 10px; }
+.dashboard-stat strong { color: var(--brown); font-size: 22px; }
 #editPageMode { background: var(--orange); color: var(--brown-dark); }
 .edit-mode [data-direct-edit] { outline: 2px dashed var(--orange); outline-offset: 5px; cursor: pointer; position: relative; }
 .edit-mode [data-direct-edit]:hover { outline-style: solid; box-shadow: 0 0 0 5px rgba(243,154,26,.12); }
@@ -69,7 +74,7 @@ img { display: block; max-width: 100%; }
 .branch-row, .account-row { display: grid; grid-template-columns: repeat(2, 1fr) auto; gap: 6px; align-items: end; border-bottom: 1px solid var(--line); padding: 8px 0; }
 .branch-row input, .account-row input, .account-row select { width: 100%; border: 1px solid var(--line); border-radius: 7px; padding: 8px; }
 .branch-row button, .account-row button { width: 36px; height: 36px; border: 0; border-radius: 7px; background: #F3E4DF; color: #985648; cursor: pointer; }
-.account-row { grid-template-columns: repeat(3, 1fr) auto; }
+.account-row { grid-template-columns: repeat(4, 1fr) auto; }
 .permission-checks { grid-column: 1/-1; display: flex; flex-wrap: wrap; gap: 8px; font-size: 10px; }
 .cart-icon { font-size: 12px; }
 
@@ -137,6 +142,12 @@ img { display: block; max-width: 100%; }
 .quantity { height: 42px; display: flex; align-items: center; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
 .quantity button { width: 36px; height: 42px; border: 0; background: #F7F0E3; color: var(--brown); cursor: pointer; font-size: 18px; }
 .quantity span { min-width: 30px; text-align: center; font-size: 12px; font-weight: 900; }
+.weight-options { min-width: 150px; display: grid; gap: 5px; }
+.weight-control { height: 38px; display: flex; align-items: center; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; }
+.weight-control button { width: 34px; height: 38px; border: 0; background: #F7F0E3; color: var(--brown); cursor: pointer; }
+.weight-control span { flex: 1; min-width: 52px; text-align: center; font-size: 10px; font-weight: 900; }
+.weight-options label { color: var(--muted); font-size: 9px; }
+.weight-options input { width: 100%; height: 32px; border: 1px solid var(--line); border-radius: 8px; padding: 5px 8px; font-size: 10px; }
 .quantity button:disabled { opacity: .38; cursor: not-allowed; }
 .quantity button:not(:disabled):active { background: var(--orange); color: white; transform: scale(.94); }
 .product-card { opacity: 0; transform: translateY(16px); animation: cardEnter .55s ease forwards; }

@@ -2,6 +2,7 @@ const STORE_KEY = "mahmast_store_settings";
 const PRODUCTS_KEY = "mahmast_store_products";
 const ORDERS_KEY = "mahmast_store_orders";
 const ADMINS_KEY = "mahmast_store_admins";
+const VISITS_KEY = "mahmast_store_visits";
 
 const defaultSettings = {
   storeName: "محمص جوز ولوز",
@@ -18,6 +19,10 @@ const defaultSettings = {
   aboutImage: "assets/nuts-main.jpg",
   whatsapp: "97059XXXXXXX",
   facebook: "https://www.facebook.com/profile.php?id=61576425305292&locale=ar_AR",
+  seoTitle: "محمص جوز ولوز | مكسرات وحلويات في رام الله",
+  seoDescription: "مكسرات محمصة، حلويات، كاندي، مشروبات وشيبس وعروض يومية من محمص جوز ولوز.",
+  seoKeywords: "محمص جوز ولوز, مكسرات رام الله, حلويات, كاندي, شيبس, مشروبات",
+  customUrl: "https://aldeekameer-create.github.io/khaled-flowers-preview/",
   branch1Name: "الفرع الأول",
   branch1Address: "",
   branch1Phone: "",
@@ -33,7 +38,7 @@ const defaultSettings = {
     { id:"branch-three", name:"الفرع الثالث", address:"", phone:"" }
   ],
   accounts: [
-    { id:"super-admin", username:"admin", password:"1234", role:"super", permissions:["all"] }
+    { id:"super-admin", username:"admin", password:"1234", role:"super", branch:"all", permissions:["all"] }
   ],
   categoryNutsImage: "assets/nuts-main.jpg",
   categoryCandyImage: "assets/category-candy.jpg",
@@ -46,7 +51,7 @@ const seedProducts = [
   { id:"o-juice", name:"عصير أرضي", price:1.5, category:"عروض اليوم", description:"العرض بالنكهتين", image:"assets/offer-juice-real.jpg", badge:"عرض خاص", inStock:true },
   { id:"o-ammar", name:"شوكلاته عمار", price:1, category:"عروض اليوم", description:"قطعة واحدة فقط بشيكل واحد", image:"assets/offer-chocolate-real.jpg", badge:"عرض اليوم", inStock:true },
   { id:"o-finger", name:"اصبع شوكولاتة", price:1.5, category:"عروض اليوم", description:"عرض الاصبع حسب المنشور", image:"assets/offer-finger-real.jpg", badge:"عرض المحل", inStock:true },
-  { id:"nuts-1", name:"مكسرات مشكلة", price:25, category:"مكسرات", description:"تشكيلة مميزة من المكسرات المحمصة", image:"assets/nuts-main.jpg", badge:"مختارة بعناية", inStock:true },
+  { id:"nuts-1", name:"مكسرات مشكلة", price:25, pricePerKg:25, category:"مكسرات", description:"تشكيلة مميزة من المكسرات المحمصة", image:"assets/nuts-main.jpg", badge:"مختارة بعناية", inStock:true, weightEnabled:true },
   { id:"candy-1", name:"كاندي ملون", price:12, category:"كاندي وحلويات", description:"حلوى ملونة بنكهات متنوعة", image:"assets/category-candy.jpg", badge:"جديد", inStock:true },
   { id:"drink-1", name:"مشروبات باردة", price:3, category:"مشروبات", description:"اختيارات منعشة للجو الحار", image:"assets/category-drinks.jpg", badge:"بارد", inStock:true },
   { id:"chips-1", name:"شيبس وعجينة مقرمشة", price:6, category:"شيبس", description:"نكهات مقرمشة جاهزة للمشاركة", image:"assets/category-chips.jpg", badge:"الأكثر طلباً", inStock:true }
@@ -81,6 +86,7 @@ function loadSettings() {
   } catch (_) {
     return defaultSettings;
   }
+  return defaultSettings;
 }
 
 function loadProducts() {
@@ -118,7 +124,11 @@ function applySettings() {
   if (document.getElementById("aboutTitle")) document.getElementById("aboutTitle").innerHTML = escapeHTML(settings.aboutTitle).replace(/\n/g, "<br>");
   if (document.getElementById("aboutText")) document.getElementById("aboutText").textContent = settings.aboutText;
   document.getElementById("facebookLink").href = settings.facebook;
-  document.title = settings.storeName;
+  document.title = settings.seoTitle || settings.storeName;
+  document.getElementById("seoTitle").textContent = document.title;
+  document.getElementById("seoDescription").setAttribute("content", settings.seoDescription || "");
+  document.getElementById("seoKeywords").setAttribute("content", settings.seoKeywords || "");
+  document.getElementById("seoCanonical").setAttribute("href", settings.customUrl || location.href);
   renderBranchOptions();
   renderCategories();
 }
@@ -187,11 +197,24 @@ function renderProducts() {
         <p>${escapeHTML(product.description)}</p>
         <div class="product-foot">
           <div class="price">${Number(product.price).toLocaleString("ar")} <small>شيكل</small></div>
+          ${product.category === "مكسرات" && product.weightEnabled ? `
+            <div class="weight-options">
+              <div class="weight-control">
+                <button type="button" data-weight-minus="${escapeHTML(product.id)}" aria-label="إنقاص الكيلو">−</button>
+                <span>${formatWeight(cart[product.id]?.kilograms)}</span>
+                <button type="button" data-weight-plus="${escapeHTML(product.id)}" aria-label="زيادة ربع كيلو" ${product.inStock ? "" : "disabled"}>+</button>
+              </div>
+              <label>أو ادفع مبلغاً
+                <input type="number" min="1" step="0.5" value="${cart[product.id]?.amount || ""}" data-weight-amount="${escapeHTML(product.id)}" placeholder="${Number(product.pricePerKg || product.price).toLocaleString("ar")} شيكل/كغم">
+              </label>
+            </div>
+          ` : `
           <div class="quantity">
             <button type="button" data-minus="${escapeHTML(product.id)}" aria-label="إنقاص الكمية">−</button>
             <span>${cart[product.id] || 0}</span>
             <button type="button" data-plus="${escapeHTML(product.id)}" aria-label="زيادة الكمية" ${product.inStock ? "" : "disabled"}>+</button>
           </div>
+          `}
         </div>
       </div>
     </article>
@@ -200,6 +223,12 @@ function renderProducts() {
     button.addEventListener("click", () => changeQuantity(button.dataset.plus, 1)));
   grid.querySelectorAll("[data-minus]").forEach(button =>
     button.addEventListener("click", () => changeQuantity(button.dataset.minus, -1)));
+  grid.querySelectorAll("[data-weight-plus]").forEach(button =>
+    button.addEventListener("click", () => changeWeight(button.dataset.weightPlus, 0.25)));
+  grid.querySelectorAll("[data-weight-minus]").forEach(button =>
+    button.addEventListener("click", () => changeWeight(button.dataset.weightMinus, -0.25)));
+  grid.querySelectorAll("[data-weight-amount]").forEach(input =>
+    input.addEventListener("change", () => setWeightByAmount(input.dataset.weightAmount, Number(input.value))));
 }
 
 function changeQuantity(id, delta) {
@@ -211,24 +240,111 @@ function changeQuantity(id, delta) {
   renderProducts();
 }
 
+function formatWeight(kilograms) {
+  if (!kilograms) return "0 كغم";
+  return `${Number(kilograms).toLocaleString("ar")} كغم`;
+}
+
+function changeWeight(id, delta) {
+  const product = products.find(item => item.id === id);
+  if (!product || !product.inStock) return;
+  const current = cart[id]?.type === "weight" ? cart[id].kilograms : 0;
+  const kilograms = Math.max(0, current + delta);
+  if (!kilograms) delete cart[id];
+  else cart[id] = { type:"weight", kilograms, amount: 0 };
+  updateCart();
+  renderProducts();
+}
+
+function setWeightByAmount(id, amount) {
+  const product = products.find(item => item.id === id);
+  if (!product || !product.inStock || amount <= 0) return;
+  const pricePerKg = Number(product.pricePerKg || product.price);
+  const kilograms = amount / pricePerKg;
+  cart[id] = { type:"weight", kilograms, amount };
+  updateCart();
+  renderProducts();
+}
+
 function cartItems() {
-  return Object.entries(cart).map(([id, quantity]) => ({
-    product: products.find(item => item.id === id),
-    quantity
-  })).filter(item => item.product);
+  return Object.entries(cart).map(([id, value]) => {
+    const product = products.find(item => item.id === id);
+    if (!product) return null;
+    if (value?.type === "weight") {
+      const pricePerKg = Number(product.pricePerKg || product.price);
+      const kilograms = Number(value.kilograms);
+      return {
+        product,
+        quantity: kilograms,
+        quantityLabel: formatWeight(kilograms),
+        lineTotal: value.amount ? Number(value.amount) : kilograms * pricePerKg
+      };
+    }
+    return {
+      product,
+      quantity: value,
+      quantityLabel: `${value} قطعة`,
+      lineTotal: Number(product.price) * Number(value)
+    };
+  }).filter(Boolean);
 }
 
 function cartTotal() {
-  return cartItems().reduce((sum, item) => sum + Number(item.product.price) * item.quantity, 0);
+  return cartItems().reduce((sum, item) => sum + item.lineTotal, 0);
 }
 
 function updateCart() {
   const items = cartItems();
-  const count = items.reduce((sum, item) => sum + item.quantity, 0);
+  const count = items.length;
   document.getElementById("headerCartCount").textContent = count;
   document.getElementById("floatingCount").textContent = count;
   document.getElementById("floatingTotal").textContent = `${cartTotal().toLocaleString("ar")} شيكل`;
   document.getElementById("floatingCart").classList.toggle("hidden", count === 0);
+}
+
+function trackVisit() {
+  try {
+    const today = new Date().toISOString().slice(0, 10);
+    const stats = JSON.parse(localStorage.getItem(VISITS_KEY) || '{"total":0,"today":0,"day":"","branches":{}}');
+    if (stats.day !== today) {
+      stats.day = today;
+      stats.today = 0;
+    }
+    if (!sessionStorage.getItem("mahmast_visit_counted")) {
+      stats.total = Number(stats.total || 0) + 1;
+      stats.today = Number(stats.today || 0) + 1;
+      sessionStorage.setItem("mahmast_visit_counted", "1");
+    }
+    localStorage.setItem(VISITS_KEY, JSON.stringify(stats));
+  } catch (_) {}
+}
+
+function getAnalytics() {
+  let visits = { total:0, today:0, branches:{} };
+  let orders = [];
+  try { visits = JSON.parse(localStorage.getItem(VISITS_KEY) || JSON.stringify(visits)); } catch (_) {}
+  try { orders = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]"); } catch (_) {}
+  if (currentAdmin?.role !== "super" && currentAdmin?.branch) {
+    orders = orders.filter(order => order.branch === currentAdmin.branch);
+  }
+  return {
+    visits,
+    orders,
+    sales: orders.reduce((sum, order) => sum + Number(order.total || 0), 0)
+  };
+}
+
+function renderDashboardStats() {
+  const container = document.getElementById("dashboardStats");
+  if (!container) return;
+  const analytics = getAnalytics();
+  const branchLabel = currentAdmin?.role === "super" ? "جميع الفروع" : (currentAdmin?.branch || "فرعي");
+  container.innerHTML = `
+    <div class="dashboard-stat"><span>زيارات الموقع</span><strong>${analytics.visits.total.toLocaleString("ar")}</strong></div>
+    <div class="dashboard-stat"><span>زيارات اليوم</span><strong>${analytics.visits.today.toLocaleString("ar")}</strong></div>
+    <div class="dashboard-stat"><span>الطلبات المؤكدة</span><strong>${analytics.orders.length.toLocaleString("ar")}</strong></div>
+    <div class="dashboard-stat"><span>${branchLabel}</span><strong>${analytics.sales.toLocaleString("ar")} شيكل</strong></div>
+  `;
 }
 
 function openCheckout() {
@@ -237,8 +353,8 @@ function openCheckout() {
   document.getElementById("cartReview").innerHTML = `
     ${items.map(item => `
       <div class="cart-review-row">
-        <div><strong>${escapeHTML(item.product.name)}</strong><small>${item.quantity} × ${Number(item.product.price).toLocaleString("ar")} شيكل</small></div>
-        <div class="cart-row-actions"><b>${(Number(item.product.price) * item.quantity).toLocaleString("ar")} شيكل</b><button type="button" data-remove-cart="${escapeHTML(item.product.id)}" aria-label="حذف المنتج">حذف</button></div>
+      <div><strong>${escapeHTML(item.product.name)}</strong><small>${escapeHTML(item.quantityLabel)}</small></div>
+      <div class="cart-row-actions"><b>${item.lineTotal.toLocaleString("ar")} شيكل</b><button type="button" data-remove-cart="${escapeHTML(item.product.id)}" aria-label="حذف المنتج">حذف</button></div>
       </div>`).join("")}
     <div class="cart-review-row"><span>الإجمالي</span><strong>${cartTotal().toLocaleString("ar")} شيكل</strong></div>
   `;
@@ -297,7 +413,7 @@ document.getElementById("checkoutForm").addEventListener("submit", event => {
   if (branch.address) message += `- عنوان الفرع: ${branch.address}\n`;
   message += `- طريقة الاستلام: ${data.get("deliveryType")}\n`;
   items.forEach(item => {
-    message += `- ${item.product.name}: ${item.quantity} × ${Number(item.product.price).toLocaleString("ar")} شيكل\n`;
+    message += `- ${item.product.name}: ${item.quantityLabel} — ${item.lineTotal.toLocaleString("ar")} شيكل\n`;
   });
   message += `- الإجمالي: ${cartTotal().toLocaleString("ar")} شيكل\n`;
   message += `- الاسم: ${data.get("name")}\n`;
@@ -314,8 +430,8 @@ document.getElementById("checkoutForm").addEventListener("submit", event => {
     note: data.get("note"),
     items: items.map(item => ({
       name: item.product.name,
-      quantity: item.quantity,
-      price: Number(item.product.price)
+      quantity: item.quantityLabel,
+      price: item.lineTotal
     })),
     total: cartTotal(),
     createdAt: new Date().toISOString()
@@ -366,6 +482,7 @@ document.getElementById("loginForm").addEventListener("submit", event => {
   renderBranchesEditor();
   renderAccountsEditor();
   applyPermissionVisibility();
+  renderDashboardStats();
 });
 
 document.querySelectorAll("[data-admin-tab]").forEach(button => {
@@ -375,7 +492,10 @@ document.querySelectorAll("[data-admin-tab]").forEach(button => {
     document.getElementById("productsAdmin").classList.toggle("hidden", button.dataset.adminTab !== "products");
     document.getElementById("ordersAdmin").classList.toggle("hidden", button.dataset.adminTab !== "orders");
     document.getElementById("settingsAdmin").classList.toggle("hidden", button.dataset.adminTab !== "settings");
-    if (button.dataset.adminTab === "orders") renderOrders();
+    if (button.dataset.adminTab === "orders") {
+      renderOrders();
+      renderDashboardStats();
+    }
   });
 });
 
@@ -414,6 +534,9 @@ function renderOrders() {
   const container = document.getElementById("ordersList");
   let orders = [];
   try { orders = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]"); } catch (_) {}
+  if (currentAdmin?.role !== "super" && currentAdmin?.branch) {
+    orders = orders.filter(order => order.branch === currentAdmin.branch);
+  }
   if (!orders.length) {
     container.innerHTML = '<div class="empty-state">لا توجد طلبات مسجلة بعد</div>';
     return;
@@ -448,6 +571,8 @@ function editProduct(id) {
   form.elements.id.value = product.id;
   form.elements.name.value = product.name;
   form.elements.price.value = product.price;
+  if (form.elements.pricePerKg) form.elements.pricePerKg.value = product.pricePerKg || "";
+  if (form.elements.weightEnabled) form.elements.weightEnabled.checked = Boolean(product.weightEnabled);
   form.elements.category.value = product.category;
   form.elements.description.value = product.description;
   form.elements.image.value = product.image;
@@ -468,6 +593,8 @@ document.getElementById("productForm").addEventListener("submit", async event =>
     id: id || `product-${Date.now()}`,
     name: data.get("name").trim(),
     price: Number(data.get("price")),
+    pricePerKg: data.get("pricePerKg") ? Number(data.get("pricePerKg")) : undefined,
+    weightEnabled: data.get("weightEnabled") === "on",
     category: data.get("category"),
     description: data.get("description").trim(),
     image,
@@ -566,6 +693,10 @@ function renderAccountsEditor() {
         <option value="super" ${account.role === "super" ? "selected" : ""}>مدير عام</option>
         <option value="sub" ${account.role !== "super" ? "selected" : ""}>مدير فرعي</option>
       </select>
+      <select name="accountBranch">
+        <option value="all" ${account.branch === "all" ? "selected" : ""}>جميع الفروع</option>
+        ${getBranches().map(branch => `<option value="${escapeHTML(branch.name)}" ${account.branch === branch.name ? "selected" : ""}>${escapeHTML(branch.name)}</option>`).join("")}
+      </select>
       <div class="permission-checks">
         ${["products","orders","site"].map(permission => `
           <label><input type="checkbox" name="permission-${permission}" ${account.permissions?.includes("all") || account.permissions?.includes(permission) ? "checked" : ""}> ${permission === "products" ? "المنتجات" : permission === "orders" ? "الطلبات" : "تعديل الموقع"}</label>
@@ -592,6 +723,7 @@ function collectAccounts() {
       username: row.querySelector('[name="accountUsername"]').value.trim(),
       password: row.querySelector('[name="accountPassword"]').value,
       role,
+      branch: row.querySelector('[name="accountBranch"]')?.value || "all",
       permissions
     };
   }).filter(account => account.username && account.password);
@@ -604,6 +736,7 @@ document.getElementById("addAccount")?.addEventListener("click", () => {
     username: "مدير جديد",
     password: "1234",
     role: "sub",
+    branch: "all",
     permissions: ["products"]
   });
   settings.accounts = accounts;
@@ -730,3 +863,4 @@ applySettings();
 renderCategories();
 renderProducts();
 updateCart();
+trackVisit();
