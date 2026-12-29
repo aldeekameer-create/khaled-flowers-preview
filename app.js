@@ -8,10 +8,13 @@ const defaultSettings = {
   heroTitle: "أحلى لحظاتك تبدأ من السناك",
   heroText: "مكسرات محمصة، شوكولاتة، كاندي ومشروبات باردة والعروض الحالية من المحل.",
   heroKicker: "اختيارات طازجة لكل مزاج",
-  heroImage: "assets/offer-sugar-real.jpg",
+  heroImage: "assets/nuts-main.jpg",
+  heroImageAlt: "assets/nuts-main.jpg",
+  themePrimary: "#54271F",
+  themeAccent: "#F39A1A",
   aboutTitle: "كل السناكات اللي بتحبها\nبمكان واحد",
   aboutText: "مكسرات وكاندي ومشروبات وشيبس وعروض يومية، جاهزين نستقبلكم في رام الله.",
-  aboutImage: "assets/offer-juice-real.jpg",
+  aboutImage: "assets/nuts-main.jpg",
   whatsapp: "97059XXXXXXX",
   facebook: "https://www.facebook.com/profile.php?id=61576425305292&locale=ar_AR",
   branch1Name: "الفرع الأول",
@@ -23,7 +26,7 @@ const defaultSettings = {
   branch3Name: "الفرع الثالث",
   branch3Address: "",
   branch3Phone: "",
-  categoryNutsImage: "assets/category-nuts.jpg",
+  categoryNutsImage: "assets/nuts-main.jpg",
   categoryCandyImage: "assets/category-candy.jpg",
   categoryDrinksImage: "assets/category-drinks.jpg",
   categoryChipsImage: "assets/category-chips.jpg"
@@ -34,14 +37,14 @@ const seedProducts = [
   { id:"o-juice", name:"عصير أرضي", price:1.5, category:"عروض اليوم", description:"العرض بالنكهتين", image:"assets/offer-juice-real.jpg", badge:"عرض خاص", inStock:true },
   { id:"o-ammar", name:"شوكلاته عمار", price:1, category:"عروض اليوم", description:"قطعة واحدة فقط بشيكل واحد", image:"assets/offer-chocolate-real.jpg", badge:"عرض اليوم", inStock:true },
   { id:"o-finger", name:"اصبع شوكولاتة", price:1.5, category:"عروض اليوم", description:"عرض الاصبع حسب المنشور", image:"assets/offer-finger-real.jpg", badge:"عرض المحل", inStock:true },
-  { id:"nuts-1", name:"مكسرات مشكلة", price:25, category:"مكسرات", description:"تشكيلة مميزة من المكسرات المحمصة", image:"assets/category-nuts.jpg", badge:"مختارة بعناية", inStock:true },
+  { id:"nuts-1", name:"مكسرات مشكلة", price:25, category:"مكسرات", description:"تشكيلة مميزة من المكسرات المحمصة", image:"assets/nuts-main.jpg", badge:"مختارة بعناية", inStock:true },
   { id:"candy-1", name:"كاندي ملون", price:12, category:"كاندي وحلويات", description:"حلوى ملونة بنكهات متنوعة", image:"assets/category-candy.jpg", badge:"جديد", inStock:true },
   { id:"drink-1", name:"مشروبات باردة", price:3, category:"مشروبات", description:"اختيارات منعشة للجو الحار", image:"assets/category-drinks.jpg", badge:"بارد", inStock:true },
   { id:"chips-1", name:"شيبس وعجينة مقرمشة", price:6, category:"شيبس", description:"نكهات مقرمشة جاهزة للمشاركة", image:"assets/category-chips.jpg", badge:"الأكثر طلباً", inStock:true }
 ];
 
 const categories = [
-  { name:"مكسرات", key:"categoryNutsImage", fallback:"assets/category-nuts.jpg", subtitle:"محمص ومختلط" },
+  { name:"مكسرات", key:"categoryNutsImage", fallback:"assets/nuts-main.jpg", subtitle:"محمص ومختلط" },
   { name:"كاندي وحلويات", key:"categoryCandyImage", fallback:"assets/category-candy.jpg", subtitle:"ألوان ونكهات" },
   { name:"مشروبات", key:"categoryDrinksImage", fallback:"assets/category-drinks.jpg", subtitle:"باردة ومنعشة" },
   { name:"شيبس", key:"categoryChipsImage", fallback:"assets/category-chips.jpg", subtitle:"مقرمشات خفيفة" }
@@ -83,6 +86,8 @@ function escapeHTML(value) {
 }
 
 function applySettings() {
+  document.documentElement.style.setProperty("--brown", settings.themePrimary || "#54271F");
+  document.documentElement.style.setProperty("--orange", settings.themeAccent || "#F39A1A");
   document.getElementById("storeName").textContent = settings.storeName;
   document.getElementById("footerName").textContent = settings.storeName;
   document.getElementById("storeSubtitle").textContent = settings.storeSubtitle;
@@ -162,7 +167,7 @@ function renderProducts() {
           <div class="quantity">
             <button type="button" data-minus="${escapeHTML(product.id)}" aria-label="إنقاص الكمية">−</button>
             <span>${cart[product.id] || 0}</span>
-            <button type="button" data-plus="${escapeHTML(product.id)}" aria-label="زيادة الكمية">+</button>
+            <button type="button" data-plus="${escapeHTML(product.id)}" aria-label="زيادة الكمية" ${product.inStock ? "" : "disabled"}>+</button>
           </div>
         </div>
       </div>
@@ -207,9 +212,20 @@ function openCheckout() {
   const items = cartItems();
   if (!items.length) return;
   document.getElementById("cartReview").innerHTML = `
-    ${items.map(item => `<div class="cart-review-row"><span>${escapeHTML(item.product.name)} × ${item.quantity}</span><strong>${(Number(item.product.price) * item.quantity).toLocaleString("ar")} شيكل</strong></div>`).join("")}
+    ${items.map(item => `
+      <div class="cart-review-row">
+        <div><strong>${escapeHTML(item.product.name)}</strong><small>${item.quantity} × ${Number(item.product.price).toLocaleString("ar")} شيكل</small></div>
+        <div class="cart-row-actions"><b>${(Number(item.product.price) * item.quantity).toLocaleString("ar")} شيكل</b><button type="button" data-remove-cart="${escapeHTML(item.product.id)}" aria-label="حذف المنتج">حذف</button></div>
+      </div>`).join("")}
     <div class="cart-review-row"><span>الإجمالي</span><strong>${cartTotal().toLocaleString("ar")} شيكل</strong></div>
   `;
+  document.querySelectorAll("[data-remove-cart]").forEach(button =>
+    button.addEventListener("click", () => {
+      delete cart[button.dataset.removeCart];
+      updateCart();
+      openCheckout();
+      if (!cartItems().length) closeModals();
+    }));
   document.getElementById("checkoutModal").classList.add("open");
   document.body.style.overflow = "hidden";
 }
@@ -295,6 +311,14 @@ document.getElementById("checkoutForm").addEventListener("submit", event => {
 // Simple beginner-friendly admin
 const adminModal = document.getElementById("adminModal");
 document.getElementById("adminEntry").addEventListener("click", () => {
+  adminModal.classList.add("open");
+  document.body.style.overflow = "hidden";
+});
+document.getElementById("topAdmin").addEventListener("click", () => {
+  adminModal.classList.add("open");
+  document.body.style.overflow = "hidden";
+});
+document.getElementById("footerAdmin").addEventListener("click", () => {
   adminModal.classList.add("open");
   document.body.style.overflow = "hidden";
 });
