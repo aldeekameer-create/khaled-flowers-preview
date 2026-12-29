@@ -1,5 +1,6 @@
 const STORE_KEY = "mahmast_store_settings";
 const PRODUCTS_KEY = "mahmast_store_products";
+const ORDERS_KEY = "mahmast_store_orders";
 
 const defaultSettings = {
   storeName: "محمص جوز ولوز",
@@ -8,8 +9,24 @@ const defaultSettings = {
   heroText: "مكسرات محمصة، شوكولاتة، كاندي ومشروبات باردة والعروض الحالية من المحل.",
   heroKicker: "اختيارات طازجة لكل مزاج",
   heroImage: "assets/offer-sugar-real.jpg",
+  aboutTitle: "كل السناكات اللي بتحبها\nبمكان واحد",
+  aboutText: "مكسرات وكاندي ومشروبات وشيبس وعروض يومية، جاهزين نستقبلكم في رام الله.",
+  aboutImage: "assets/offer-juice-real.jpg",
   whatsapp: "97059XXXXXXX",
-  facebook: "https://www.facebook.com/profile.php?id=61576425305292&locale=ar_AR"
+  facebook: "https://www.facebook.com/profile.php?id=61576425305292&locale=ar_AR",
+  branch1Name: "الفرع الأول",
+  branch1Address: "",
+  branch1Phone: "",
+  branch2Name: "الفرع الثاني",
+  branch2Address: "",
+  branch2Phone: "",
+  branch3Name: "الفرع الثالث",
+  branch3Address: "",
+  branch3Phone: "",
+  categoryNutsImage: "assets/category-nuts.jpg",
+  categoryCandyImage: "assets/category-candy.jpg",
+  categoryDrinksImage: "assets/category-drinks.jpg",
+  categoryChipsImage: "assets/category-chips.jpg"
 };
 
 const seedProducts = [
@@ -24,10 +41,10 @@ const seedProducts = [
 ];
 
 const categories = [
-  { name:"مكسرات", image:"assets/category-nuts.jpg", subtitle:"محمص ومختلط" },
-  { name:"كاندي وحلويات", image:"assets/category-candy.jpg", subtitle:"ألوان ونكهات" },
-  { name:"مشروبات", image:"assets/category-drinks.jpg", subtitle:"باردة ومنعشة" },
-  { name:"شيبس", image:"assets/category-chips.jpg", subtitle:"مقرمشات خفيفة" }
+  { name:"مكسرات", key:"categoryNutsImage", fallback:"assets/category-nuts.jpg", subtitle:"محمص ومختلط" },
+  { name:"كاندي وحلويات", key:"categoryCandyImage", fallback:"assets/category-candy.jpg", subtitle:"ألوان ونكهات" },
+  { name:"مشروبات", key:"categoryDrinksImage", fallback:"assets/category-drinks.jpg", subtitle:"باردة ومنعشة" },
+  { name:"شيبس", key:"categoryChipsImage", fallback:"assets/category-chips.jpg", subtitle:"مقرمشات خفيفة" }
 ];
 
 let settings = loadSettings();
@@ -73,15 +90,37 @@ function applySettings() {
   document.getElementById("heroTitle").innerHTML = escapeHTML(settings.heroTitle).replace(/\n/g, "<br>");
   document.getElementById("heroText").textContent = settings.heroText;
   document.getElementById("heroImage").src = settings.heroImage;
+  if (document.getElementById("aboutImage")) document.getElementById("aboutImage").src = settings.aboutImage;
+  if (document.getElementById("aboutTitle")) document.getElementById("aboutTitle").innerHTML = escapeHTML(settings.aboutTitle).replace(/\n/g, "<br>");
+  if (document.getElementById("aboutText")) document.getElementById("aboutText").textContent = settings.aboutText;
   document.getElementById("facebookLink").href = settings.facebook;
   document.title = settings.storeName;
+  renderBranchOptions();
+  renderCategories();
+}
+
+function getBranches() {
+  return [1, 2, 3].map(number => ({
+    name: settings[`branch${number}Name`],
+    address: settings[`branch${number}Address`],
+    phone: settings[`branch${number}Phone`]
+  })).filter(branch => branch.name);
+}
+
+function renderBranchOptions() {
+  const select = document.getElementById("branchSelect");
+  if (!select) return;
+  const branches = getBranches();
+  select.innerHTML = `<option value="">اختر أقرب فرع</option>` + branches.map((branch, index) =>
+    `<option value="${index}">${escapeHTML(branch.name)}${branch.address ? ` — ${escapeHTML(branch.address)}` : ""}</option>`
+  ).join("");
 }
 
 function renderCategories() {
   const grid = document.getElementById("categoryGrid");
   grid.innerHTML = categories.map(category => `
     <button class="category-card" type="button" data-category="${escapeHTML(category.name)}">
-      <img src="${escapeHTML(category.image)}" alt="${escapeHTML(category.name)}">
+      <img src="${escapeHTML(settings[category.key] || category.fallback)}" alt="${escapeHTML(category.name)}">
       <span>${escapeHTML(category.name)}<small>${escapeHTML(category.subtitle)}</small></span>
     </button>
   `).join("");
@@ -198,7 +237,26 @@ document.getElementById("checkoutForm").addEventListener("submit", event => {
   event.preventDefault();
   const data = new FormData(event.currentTarget);
   const items = cartItems();
+  const branchIndex = Number(data.get("branch"));
+  const branches = getBranches();
+  const branch = branches[branchIndex];
+  if (!branch) {
+    alert("اختر الفرع الذي تريد إرسال الطلب إليه");
+    return;
+  }
+  if (!branch.phone) {
+    alert("رقم واتساب الفرع غير مضبوط بعد. يمكن لصاحب المحل إدخاله في إعدادات الفروع.");
+    return;
+  }
+  const phone = String(branch.phone).replace(/\D/g, "");
+  if (!phone) {
+    alert("رقم واتساب الفرع غير صالح");
+    return;
+  }
   let message = `مرحباً ${settings.storeName} 🍬، أرغب بطلب:\n`;
+  message += `- الفرع: ${branch.name}\n`;
+  if (branch.address) message += `- عنوان الفرع: ${branch.address}\n`;
+  message += `- طريقة الاستلام: ${data.get("deliveryType")}\n`;
   items.forEach(item => {
     message += `- ${item.product.name}: ${item.quantity} × ${Number(item.product.price).toLocaleString("ar")} شيكل\n`;
   });
@@ -207,7 +265,31 @@ document.getElementById("checkoutForm").addEventListener("submit", event => {
   message += `- الهاتف: ${data.get("phone")}\n`;
   message += `- العنوان: ${data.get("address")}\n`;
   if (data.get("note")) message += `- ملاحظة: ${data.get("note")}\n`;
-  window.open(`https://wa.me/${settings.whatsapp}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+  const order = {
+    id: `طلب-${Date.now()}`,
+    branch: branch.name,
+    deliveryType: data.get("deliveryType"),
+    customer: data.get("name"),
+    phone: data.get("phone"),
+    address: data.get("address"),
+    note: data.get("note"),
+    items: items.map(item => ({
+      name: item.product.name,
+      quantity: item.quantity,
+      price: Number(item.product.price)
+    })),
+    total: cartTotal(),
+    createdAt: new Date().toISOString()
+  };
+  try {
+    const saved = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]");
+    localStorage.setItem(ORDERS_KEY, JSON.stringify([order, ...saved].slice(0, 100)));
+  } catch (_) {}
+  cart = {};
+  updateCart();
+  renderProducts();
+  closeModals();
+  window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
 });
 
 // Simple beginner-friendly admin
@@ -236,7 +318,9 @@ document.querySelectorAll("[data-admin-tab]").forEach(button => {
     document.querySelectorAll("[data-admin-tab]").forEach(tab => tab.classList.remove("active"));
     button.classList.add("active");
     document.getElementById("productsAdmin").classList.toggle("hidden", button.dataset.adminTab !== "products");
+    document.getElementById("ordersAdmin").classList.toggle("hidden", button.dataset.adminTab !== "orders");
     document.getElementById("settingsAdmin").classList.toggle("hidden", button.dataset.adminTab !== "settings");
+    if (button.dataset.adminTab === "orders") renderOrders();
   });
 });
 
@@ -247,6 +331,7 @@ function renderAdminProducts() {
       <img src="${escapeHTML(product.image)}" alt="">
       <div><strong>${escapeHTML(product.name)}</strong><span>${Number(product.price).toLocaleString("ar")} شيكل • ${escapeHTML(product.category)}</span></div>
       <div class="admin-actions">
+        <button type="button" class="stock-toggle ${product.inStock ? "on" : ""}" data-stock="${escapeHTML(product.id)}" title="${product.inStock ? "متوفر" : "نفذت الكمية"}">${product.inStock ? "متوفر" : "نفذ"}</button>
         <button type="button" data-edit="${escapeHTML(product.id)}" title="تعديل">✎</button>
         <button type="button" data-delete="${escapeHTML(product.id)}" title="حذف">×</button>
       </div>
@@ -254,12 +339,39 @@ function renderAdminProducts() {
   `).join("");
   container.querySelectorAll("[data-edit]").forEach(button =>
     button.addEventListener("click", () => editProduct(button.dataset.edit)));
+  container.querySelectorAll("[data-stock]").forEach(button =>
+    button.addEventListener("click", () => {
+      const product = products.find(item => item.id === button.dataset.stock);
+      if (!product) return;
+      product.inStock = !product.inStock;
+      saveProducts();
+    }));
   container.querySelectorAll("[data-delete]").forEach(button =>
     button.addEventListener("click", () => {
       if (!confirm("حذف هذا المنتج؟")) return;
       products = products.filter(product => product.id !== button.dataset.delete);
       saveProducts();
     }));
+}
+
+function renderOrders() {
+  const container = document.getElementById("ordersList");
+  let orders = [];
+  try { orders = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]"); } catch (_) {}
+  if (!orders.length) {
+    container.innerHTML = '<div class="empty-state">لا توجد طلبات مسجلة بعد</div>';
+    return;
+  }
+  container.innerHTML = orders.map(order => `
+    <article class="order-row">
+      <div class="order-head"><strong>${escapeHTML(order.id)}</strong><span>${escapeHTML(order.branch)} • ${escapeHTML(order.deliveryType)}</span></div>
+      <p><b>العميل:</b> ${escapeHTML(order.customer)} — ${escapeHTML(order.phone)}</p>
+      <p><b>العنوان:</b> ${escapeHTML(order.address)}</p>
+      ${order.note ? `<p><b>ملاحظة:</b> ${escapeHTML(order.note)}</p>` : ""}
+      <p>${order.items.map(item => `${escapeHTML(item.name)} × ${item.quantity}`).join(" • ")}</p>
+      <strong class="order-total">${Number(order.total).toLocaleString("ar")} شيكل</strong>
+    </article>
+  `).join("");
 }
 
 document.getElementById("addProduct").addEventListener("click", resetProductForm);
@@ -304,7 +416,7 @@ document.getElementById("productForm").addEventListener("submit", async event =>
     description: data.get("description").trim(),
     image,
     badge: data.get("badge").trim(),
-    inStock: true
+    inStock: id ? products.find(item => item.id === id)?.inStock ?? true : true
   };
   products = id ? products.map(item => item.id === id ? product : item) : [product, ...products];
   saveProducts();
@@ -328,7 +440,7 @@ function fillSettingsForm() {
 }
 
 document.getElementById("settingsForm").addEventListener("submit", event => {
-  event.preventEventDefault();
+  event.preventDefault();
   const data = new FormData(event.currentTarget);
   Object.keys(defaultSettings).forEach(key => {
     if (data.get(key)) settings[key] = data.get(key).trim();

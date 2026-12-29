@@ -186,6 +186,14 @@ footer { background: var(--brown-dark); color: white; }
 .admin-row span { color: var(--muted); font-size: 10px; }
 .admin-actions { display: flex; gap: 5px; }
 .admin-actions button { width: 34px; height: 34px; border: 0; border-radius: 7px; background: #F1ECE2; color: var(--brown); cursor: pointer; }
+.admin-actions .stock-toggle { width: 52px; font-size: 9px; background: #F1DCD6; color: #8B5145; }
+.admin-actions .stock-toggle.on { background: #DCECDD; color: #31704A; }
+.orders-list { grid-column: 1/-1; display: grid; gap: 8px; }
+.order-row { border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: #FFFDF8; }
+.order-head { display: flex; justify-content: space-between; color: var(--brown); }
+.order-head span { color: var(--muted); font-size: 10px; }
+.order-row p { margin: 5px 0; font-size: 11px; }
+.order-total { color: var(--orange); }
 .settings-editor { grid-column: 1/-1; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; }
 .settings-editor button { grid-column: 1/-1; }
 

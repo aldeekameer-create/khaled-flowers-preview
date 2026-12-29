@@ -134,6 +134,17 @@
       <h2>إتمام الطلب</h2>
       <div class="cart-review" id="cartReview"></div>
       <form id="checkoutForm">
+        <label>اختر الفرع
+          <select name="branch" id="branchSelect" required>
+            <option value="">اختر أقرب فرع</option>
+          </select>
+        </label>
+        <label>طريقة الاستلام
+          <select name="deliveryType" required>
+            <option value="توصيل إلى العنوان">توصيل إلى العنوان</option>
+            <option value="استلام من الفرع">استلام من الفرع</option>
+          </select>
+        </label>
         <label>الاسم<input name="name" autocomplete="name" required></label>
         <label>رقم الهاتف<input name="phone" type="tel" inputmode="tel" required></label>
         <label>العنوان<textarea name="address" rows="2" placeholder="المدينة والشارع والتفاصيل" required></textarea></label>
@@ -164,6 +175,7 @@
         </div>
         <div class="admin-tabs">
           <button class="active" type="button" data-admin-tab="products">المنتجات</button>
+          <button type="button" data-admin-tab="orders">الطلبات</button>
           <button type="button" data-admin-tab="settings">معلومات الموقع</button>
         </div>
         <div id="productsAdmin" class="admin-panel">
@@ -192,15 +204,35 @@
           </form>
           <div class="admin-products" id="adminProducts"></div>
         </div>
+        <div id="ordersAdmin" class="admin-panel hidden">
+          <div class="orders-list" id="ordersList"></div>
+        </div>
         <div id="settingsAdmin" class="admin-panel hidden">
           <form id="settingsForm" class="settings-editor">
             <label>اسم المتجر<input name="storeName"></label>
             <label>النص تحت الاسم<input name="storeSubtitle"></label>
+            <label>عبارة صغيرة أعلى الصفحة<input name="heroKicker"></label>
             <label>عنوان الصفحة الرئيسية<input name="heroTitle"></label>
             <label>نص الصفحة الرئيسية<textarea name="heroText" rows="3"></textarea></label>
+            <label>عنوان قسم عن المحل<input name="aboutTitle"></label>
+            <label>نص قسم عن المحل<textarea name="aboutText" rows="3"></textarea></label>
             <label>رقم واتساب الدولي<input name="whatsapp" placeholder="97059XXXXXXX"></label>
             <label>رابط صفحة الفيسبوك<input name="facebook" type="url"></label>
             <label>رابط صورة القسم الرئيسي<input name="heroImage" type="url"></label>
+            <label>رابط صورة عن المحل<input name="aboutImage" type="url"></label>
+            <label>صورة قسم المكسرات<input name="categoryNutsImage" type="url"></label>
+            <label>صورة قسم الحلوى<input name="categoryCandyImage" type="url"></label>
+            <label>صورة قسم المشروبات<input name="categoryDrinksImage" type="url"></label>
+            <label>صورة قسم الشيبس<input name="categoryChipsImage" type="url"></label>
+            <label>الفرع 1 - الاسم<input name="branch1Name" placeholder="الفرع الرئيسي"></label>
+            <label>الفرع 1 - العنوان<input name="branch1Address"></label>
+            <label>الفرع 1 - واتساب<input name="branch1Phone" placeholder="97059XXXXXXX"></label>
+            <label>الفرع 2 - الاسم<input name="branch2Name" placeholder="الفرع الثاني"></label>
+            <label>الفرع 2 - العنوان<input name="branch2Address"></label>
+            <label>الفرع 2 - واتساب<input name="branch2Phone" placeholder="97059XXXXXXX"></label>
+            <label>الفرع 3 - الاسم<input name="branch3Name" placeholder="الفرع الثالث"></label>
+            <label>الفرع 3 - العنوان<input name="branch3Address"></label>
+            <label>الفرع 3 - واتساب<input name="branch3Phone" placeholder="97059XXXXXXX"></label>
             <button type="submit">حفظ معلومات الموقع</button>
           </form>
         </div>
