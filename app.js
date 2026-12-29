@@ -17,12 +17,13 @@ const defaultSettings = {
   aboutTitle: "كل السناكات اللي بتحبها\nبمكان واحد",
   aboutText: "مكسرات وكاندي ومشروبات وشيبس وعروض يومية، جاهزين نستقبلكم في رام الله.",
   aboutImage: "assets/nuts-main.jpg",
+  logoImage: "assets/nuts-logo-real.jpg",
   whatsapp: "97059XXXXXXX",
   facebook: "https://www.facebook.com/profile.php?id=61576425305292&locale=ar_AR",
   seoTitle: "محمص جوز ولوز | مكسرات وحلويات في رام الله",
   seoDescription: "مكسرات محمصة، حلويات، كاندي، مشروبات وشيبس وعروض يومية من محمص جوز ولوز.",
   seoKeywords: "محمص جوز ولوز, مكسرات رام الله, حلويات, كاندي, شيبس, مشروبات",
-  customUrl: "https://aldeekameer-create.github.io/khaled-flowers-preview/",
+  customUrl: "https://www.jozwaloz.ps/",
   branch1Name: "الفرع الأول",
   branch1Address: "",
   branch1Phone: "",
@@ -131,6 +132,7 @@ function applySettings() {
   document.getElementById("heroText").textContent = settings.heroText;
   document.getElementById("heroImage").src = settings.heroImage;
   if (document.getElementById("aboutImage")) document.getElementById("aboutImage").src = settings.aboutImage;
+  if (document.getElementById("logoImage")) document.getElementById("logoImage").src = settings.logoImage;
   if (document.getElementById("aboutTitle")) document.getElementById("aboutTitle").innerHTML = escapeHTML(settings.aboutTitle).replace(/\n/g, "<br>");
   if (document.getElementById("aboutText")) document.getElementById("aboutText").textContent = settings.aboutText;
   document.getElementById("facebookLink").href = settings.facebook;
@@ -644,6 +646,20 @@ function fillSettingsForm() {
   Object.keys(defaultSettings).forEach(key => {
     if (form.elements[key]) form.elements[key].value = settings[key] || "";
   });
+  form.querySelectorAll('input[type="file"]').forEach(input => {
+    input.addEventListener("change", () => {
+      const file = input.files?.[0];
+      if (!file) return;
+      let preview = input.closest("label").querySelector(".upload-preview");
+      if (!preview) {
+        preview = document.createElement("img");
+        preview.className = "upload-preview";
+        preview.alt = "";
+        input.closest("label").appendChild(preview);
+      }
+      preview.src = URL.createObjectURL(file);
+    });
+  });
   renderBranchesEditor();
   renderAccountsEditor();
 }
@@ -866,12 +882,25 @@ document.querySelectorAll("[data-direct-edit]").forEach(element => {
 document.getElementById("closeInlineEditor")?.addEventListener("click", () =>
   document.getElementById("inlineEditor").classList.remove("open"));
 
-document.getElementById("settingsForm").addEventListener("submit", event => {
+document.getElementById("settingsForm").addEventListener("submit", async event => {
   event.preventDefault();
   const data = new FormData(event.currentTarget);
   Object.keys(defaultSettings).forEach(key => {
     if (data.get(key)) settings[key] = data.get(key).trim();
   });
+  const fileTargets = [
+    ["heroFile","heroImage"],
+    ["aboutFile","aboutImage"],
+    ["logoFile","logoImage"],
+    ["categoryNutsFile","categoryNutsImage"],
+    ["categoryCandyFile","categoryCandyImage"],
+    ["categoryDrinksFile","categoryDrinksImage"],
+    ["categoryChipsFile","categoryChipsImage"]
+  ];
+  for (const [fileName, settingName] of fileTargets) {
+    const file = data.get(fileName);
+    if (file && file.size) settings[settingName] = await readFile(file);
+  }
   settings.branches = collectBranches();
   settings.accounts = collectAccounts();
   localStorage.setItem(STORE_KEY, JSON.stringify(settings));
