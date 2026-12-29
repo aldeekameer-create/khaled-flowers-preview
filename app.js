@@ -9,7 +9,7 @@ const seedProducts = [
     price: 2,
     category: "كاندي وحلويات",
     description: "الباكيت بسعر عرض",
-    image: "assets/nuts-close.jpg",
+    image: "assets/offer-sugar-real.jpg",
     badge: "عرض المحل",
     inStock: true
   },
@@ -19,7 +19,7 @@ const seedProducts = [
     price: 1.5,
     category: "مشروبات",
     description: "بالنكهتين، العرض من شيكلين إلى شيكل ونصف",
-    image: "assets/candy.jpg",
+    image: "assets/offer-juice-real.jpg",
     badge: "عرض خاص",
     inStock: true
   },
@@ -29,7 +29,7 @@ const seedProducts = [
     price: 1,
     category: "كاندي وحلويات",
     description: "الشوكولاتة فقط بشيكل واحد",
-    image: "assets/nuts-close.jpg",
+    image: "assets/offer-chocolate-real.jpg",
     badge: "عرض اليوم",
     inStock: true
   },
@@ -39,18 +39,18 @@ const seedProducts = [
     price: 1.5,
     category: "مشروبات",
     description: "عرض الاصبع بسعر شيكل ونصف",
-    image: "assets/candy.jpg",
+    image: "assets/offer-finger-real.jpg",
     badge: "عرض المحل",
     inStock: true
   },
   {
     id: "nuts-5",
-    name: "شيبس بنكهات",
+    name: "شيبس مقرمش",
     price: 6,
     category: "شيبس",
-    description: "نكهات محبوبة ومقرمشة لكل الأوقات",
-    image: "assets/candy.jpg",
-    badge: "سعر الباكيت 2 شيكل",
+    description: "تشكيلة مقرمشات بطعم مميز",
+    image: "assets/chips.jpg",
+    badge: "شيبس",
     inStock: true
   },
   {
@@ -59,7 +59,7 @@ const seedProducts = [
     price: 45,
     category: "عروض وطرود",
     description: "مكسرات وحلويات ومشروبات في عرض واحد",
-    image: "assets/nuts-hero.jpg",
+    image: "assets/nuts-basket.jpg",
     badge: "عرض خاص",
     inStock: true
   }
