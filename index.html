@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#FAF9F6">
+  <title>أزهار خالد | متجر الزهور والهدايا</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="العودة للرئيسية">
+        <span class="brand-mark brand-logo"><img src="assets/khaled-logo.jpg" alt="شعار أزهار خالد"></span>
+        <span>
+          <strong>أزهار خالد</strong>
+          <small>Khaled Flowers</small>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="التنقل الرئيسي">
+        <a class="active" href="#top">الرئيسية</a>
+        <a href="#bouquets">الباقات</a>
+        <a href="#how">كيف تطلب</a>
+        <a href="#footer">تواصل معنا</a>
+      </nav>
+      <button class="cart-button" type="button" aria-label="طلباتي">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 8h11l-1 11h-9l-1-11Zm3-3a2.5 2.5 0 0 1 5 0v3h-5V5Z"/></svg>
+        <span id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="eyebrow reveal">لحظات تستحق أجمل الألوان</span>
+          <h1 class="reveal">نُعبّر عن مشاعرك<br><em>بلغة الزهور</em></h1>
+          <p class="reveal">أفضل وأجمل الباقات، لتجميل مناسباتكم وإضافة لمسة من الرقي لكل لحظة جميلة.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#bouquets">تصفح الباقات <span>←</span></a>
+            <button class="button button-secondary" id="customOrder" type="button">اطلب باقة مخصصة</button>
+          </div>
+          <div class="trust-row">
+            <span><b>+12 ألف</b> متابع على فيسبوك</span>
+            <span><b>توصيل سريع</b> في مدينتك</span>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-frame">
+            <img src="assets/hero-bouquet.jpg" alt="ورد أحمر فاخر بتصميم راق">
+          </div>
+          <div class="floating-card">
+            <span class="floating-icon">♡</span>
+            <div><strong>مختارة بعناية</strong><small>أجود أنواع الزهور</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="story section" id="story">
+      <div class="container story-grid">
+        <div class="story-content reveal">
+          <span class="eyebrow">عن أزهار خالد</span>
+          <h2>من قلب رام الله نصنع<br><em>لحظات تستحق الجمال</em></h2>
+          <p>من قلب رام الله، نصمم باقات تجمع الزهور الطبيعية والهدايا والتفاصيل التي تجعل المناسبة أقرب للقلب.</p>
+          <div class="story-stats">
+            <div><strong>12K+</strong><span>متابع على فيسبوك</span></div>
+            <div><strong>طبيعية</strong><span>وصناعية</span></div>
+            <div><strong>متكاملة</strong><span>تفاصيل المناسبات</span></div>
+          </div>
+        </div>
+        <div class="story-collage reveal">
+          <div class="story-main-image">
+            <img src="assets/colorful-bouquet.jpg" alt="تنسيق باقة ورود ملونة">
+          </div>
+          <div class="story-small-image">
+            <img src="assets/khaled-logo.jpg" alt="شعار أزهار خالد">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="occasion-services section" aria-label="خدمات المناسبات">
+      <div class="container">
+        <div class="section-heading centered reveal">
+          <div>
+            <span class="eyebrow">للمناسبات الجميلة</span>
+            <h2>كل التفاصيل التي تصنع الذكرى</h2>
+          </div>
+        </div>
+        <div class="service-grid">
+          <article class="service-card reveal">
+            <span>١</span>
+            <div>
+              <h3>مسكات العروس</h3>
+              <p>تنسيقات راقية تناسب فستانك ومفهوم مناسبتك.</p>
+            </div>
+          </article>
+          <article class="service-card reveal">
+            <span>٢</span>
+            <div>
+              <h3>تزيين سيارات الأعراس</h3>
+              <p>لمسات فاخرة للورد وسيارة العروس من البداية للنهاية.</p>
+            </div>
+          </article>
+          <article class="service-card reveal">
+            <span>٣</span>
+            <div>
+              <h3>تجهيز القاعات</h3>
+              <p>تنسيق متكامل بالأزهار لإضافة أناقة على يومكم الكبير.</p>
+            </div>
+          </article>
+          <article class="service-card reveal">
+            <span>٤</span>
+            <div>
+              <h3>الباقات والأشتال</h3>
+              <p>ورد طبيعي وصناعي وأشتال داخلية وخارجية للمناسبات والهدية.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog section" id="bouquets">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div>
+            <span class="eyebrow">اختياراتنا المميزة</span>
+            <h2>الباقات الأكثر رواجاً</h2>
+          </div>
+          <p>نصمم كل باقة لتترك أثراً يدوم</p>
+        </div>
+
+        <div class="filter-tabs reveal" id="filterTabs" role="tablist" aria-label="تصنيف الباقات">
+          <button class="active" data-filter="الكل" type="button">الكل</button>
+          <button data-filter="باقات حب" type="button">باقات حب</button>
+          <button data-filter="أعياد ميلاد" type="button">أعياد ميلاد</button>
+          <button data-filter="تخرج ومناسبات" type="button">تخرج ومناسبات</button>
+          <button data-filter="تنسيقات فازات" type="button">تنسيقات فازات</button>
+          <button data-filter="هدايا وشوكولاتة" type="button">هدايا وشوكولاتة</button>
+        </div>
+
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+    </section>
+
+    <section class="how section" id="how">
+      <div class="container">
+        <div class="section-heading centered reveal">
+          <div>
+            <span class="eyebrow">بخطوات بسيطة</span>
+            <h2>كيف تطلب؟</h2>
+          </div>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <span class="step-number">1</span>
+            <div class="step-icon">✿</div>
+            <h3>اختر باقتك المفضلة</h3>
+            <p>تصفح تشكيلة الباقات واختر ما يعبر عن مناسبتك.</p>
+          </article>
+          <article class="step">
+            <span class="step-number">2</span>
+            <div class="step-icon">✉</div>
+            <h3>أضف بيانات المستلم</h3>
+            <p>اكتب عنوان التوصيل ورسالة الإهداء بكل سهولة.</p>
+          </article>
+          <article class="step">
+            <span class="step-number">3</span>
+            <div class="step-icon">✓</div>
+            <h3>أكّد عبر واتساب</h3>
+            <p>أرسل الطلب مباشرة وسنقوم بتأكيده معك.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <span class="brand-mark brand-logo"><img src="assets/khaled-logo.jpg" alt="شعار أزهار خالد"></span>
+          <span><strong>أزهار خالد</strong><small>Khaled Flowers</small></span>
+        </div>
+        <p>لدينا جميع أنواع الورود، و أجمل الباقات، وتزيين سيارات الأعراس وتنسيق القاعات.</p>
+      </div>
+      <div>
+        <h3>ساعات العمل</h3>
+        <p>يومياً من 9 صباحاً إلى 10 مساءً</p>
+      </div>
+      <div>
+        <h3>فروعنا</h3>
+        <p><b>التحتا:</b> رام الله التحتا، بجانب صالح خلف</p>
+        <p>0599207455 | 02 295 6677</p>
+        <p><b>عين مصباح:</b> مقابل مخبز عجينتي وبجانب مكتبة السريسي</p>
+        <p>0597077778 | 02 298 3983</p>
+      </div>
+      <div>
+        <h3>تابعنا</h3>
+        <div class="socials">
+          <a href="https://www.instagram.com/khaled_flowers.ps/" target="_blank" rel="noopener noreferrer" aria-label="إنستغرام التحتا">◎</a>
+          <a href="https://www.instagram.com/khaled_flowers_2/" target="_blank" rel="noopener noreferrer" aria-label="إنستغرام عين مصباح">I</a>
+          <a href="https://www.facebook.com/khaledflowers1/?locale=ar_AR" target="_blank" rel="noopener noreferrer" aria-label="فيسبوك">f</a>
+          <a href="https://wa.me/970599207455" target="_blank" rel="noopener noreferrer" aria-label="واتساب">◉</a>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 أزهار خالد. جميع الحقوق محفوظة</span>
+      <button class="admin-link" id="adminLink" type="button">لوحة التحكم</button>
+    </div>
+  </footer>
+
+  <div class="modal" id="checkoutModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+      <button class="modal-close" type="button" data-close-modal aria-label="إغلاق">×</button>
+      <h2 id="checkoutTitle">إتمام الطلب</h2>
+      <div class="checkout-summary" id="checkoutSummary"></div>
+      <form id="checkoutForm">
+        <div class="form-grid">
+          <label>اسم المُرسِل <small>(اختياري)</small><input name="sender" autocomplete="name"></label>
+          <label>اسم المستلم <b>*</b><input name="recipient" required></label>
+          <label>رقم هاتف المستلم <b>*</b><input name="recipientPhone" type="tel" required dir="ltr"></label>
+          <label>المدينة <b>*</b><input name="city" required></label>
+          <label class="wide">عنوان التوصيل بالتفصيل <b>*</b><textarea name="address" rows="2" required></textarea></label>
+          <label class="wide">موعد التوصيل <b>*</b>
+            <select name="deliveryTime" id="deliveryTime" required>
+              <option value="اليوم">اليوم</option>
+              <option value="غداً">غداً</option>
+              <option value="تاريخ محدد">تاريخ محدد</option>
+            </select>
+          </label>
+          <label class="wide date-field hidden" id="dateField">التاريخ المحدد <b>*</b><input name="specificDate" type="date"></label>
+          <label class="wide">رسالة الإهداء<textarea name="giftMessage" rows="3" placeholder="اكتب كلماتك الجميلة هنا..."></textarea></label>
+        </div>
+        <button class="whatsapp-button" type="submit">
+          <span>إرسال الطلب عبر واتساب</span>
+          <span class="whatsapp-icon">◉</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="adminModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-admin></div>
+    <div class="admin-panel" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+      <button class="modal-close" type="button" data-close-admin aria-label="إغلاق">×</button>
+      <div id="loginView" class="login-view">
+        <div class="admin-lock">⌑</div>
+        <h2 id="adminTitle">لوحة التحكم</h2>
+        <p>أدخل كلمة المرور للدخول</p>
+        <form id="loginForm">
+          <input id="passwordInput" type="password" inputmode="numeric" placeholder="كلمة المرور" required>
+          <span class="login-error" id="loginError"></span>
+          <button class="button button-primary" type="submit">دخول</button>
+        </form>
+      </div>
+      <div id="dashboardView" class="dashboard hidden">
+        <div class="dashboard-header">
+          <div><span class="eyebrow">لوحة الإدارة</span><h2>إدارة المنتجات</h2></div>
+          <button class="button button-primary" id="showAddForm" type="button">+ إضافة باقة</button>
+        </div>
+        <div class="dashboard-layout">
+          <form id="productForm" class="product-form">
+            <h3 id="productFormTitle">إضافة باقة جديدة</h3>
+            <input type="hidden" name="id">
+            <label>اسم الباقة<input name="name" required></label>
+            <label>السعر (شيكل)<input name="price" type="number" min="1" required></label>
+            <label>التصنيف
+              <select name="category" required>
+                <option>باقات حب</option><option>أعياد ميلاد</option><option>تخرج ومناسبات</option>
+                <option>تنسيقات فازات</option><option>هدايا وشوكولاتة</option>
+              </select>
+            </label>
+            <label>الوصف<textarea name="description" rows="2" required></textarea></label>
+            <label>رابط الصورة<input name="image" type="url" placeholder="https://..." required></label>
+            <label>أو ارفع صورة<input name="imageFile" type="file" accept="image/*"></label>
+            <label>شارة <input name="badge" placeholder="مثال: الأكثر طلباً"></label>
+            <div class="form-actions">
+              <button class="button button-primary" type="submit">حفظ الباقة</button>
+              <button class="button button-secondary hidden" id="cancelEdit" type="button">إلغاء</button>
+            </div>
+          </form>
+          <div class="admin-products" id="adminProducts"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
