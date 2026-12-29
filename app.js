@@ -1,66 +1,66 @@
-const WHATSAPP_NUMBER = "970599207455";
-const STORE_NAME = "أزهار خالد";
-const PRODUCTS_KEY = "wird_wazine_products";
+const WHATSAPP_NUMBER = "97059XXXXXXX";
+const STORE_NAME = "محمص جوز ولوز";
+const PRODUCTS_KEY = "nuts_sweets_products";
 
 const seedProducts = [
   {
-    id: "rose-1",
-    name: "عناق الورد",
-    price: 180,
-    category: "باقات حب",
-    description: "ورد وردي ناعم مع تغليف أبيض فاخر",
-    image: "assets/romantic-bouquet.jpg",
+    id: "nuts-1",
+    name: "خلطة مكسرات ملكية",
+    price: 30,
+    category: "مكسرات",
+    description: "جوز ولوز وفستق وخلطة محمصة طازجة",
+    image: "assets/nuts-hero.jpg",
     badge: "الأكثر طلباً",
     inStock: true
   },
   {
-    id: "rose-2",
-    name: "لحظات زهرية",
-    price: 220,
-    category: "أعياد ميلاد",
-    description: "توليب وردي وأبيض بتنسيق أنيق",
-    image: "https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=900&q=85",
-    badge: "توصيل اليوم",
-    inStock: true
-  },
-  {
-    id: "rose-3",
-    name: "نجمة التخرج",
-    price: 195,
-    category: "تخرج ومناسبات",
-    description: "ورد أبيض وذهبي لتخرج مميز",
-    image: "https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=900&q=85",
-    badge: "",
-    inStock: true
-  },
-  {
-    id: "rose-4",
-    name: "هدية الفجر",
-    price: 240,
-    category: "تنسيقات فازات",
-    description: "تنسيق موسمي فاخر بإناء سيراميك",
-    image: "https://images.unsplash.com/photo-1508610040650-5d9cd2c6d12d?auto=format&fit=crop&w=900&q=85",
+    id: "nuts-2",
+    name: "تشكيلة كاندي",
+    price: 18,
+    category: "كاندي وحلويات",
+    description: "حلوى ملونة وسكاكر بنكهات متنوعة",
+    image: "assets/candy.jpg",
     badge: "جديد",
     inStock: true
   },
   {
-    id: "rose-5",
-    name: "سعادة شوكولاتة",
-    price: 165,
-    category: "هدايا وشوكولاتة",
-    description: "ورد مع علبة شوكولاتة مختارة بعناية",
-    image: "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=900&q=85",
-    badge: "هدية مثالية",
+    id: "nuts-3",
+    name: "شوكلاتة مختارة",
+    price: 25,
+    category: "كاندي وحلويات",
+    description: "تشكيلة شوكولاتة بطعم غني ونكهة فاخرة",
+    image: "assets/chocolate.jpg",
+    badge: "",
     inStock: true
   },
   {
-    id: "rose-6",
-    name: "موسم الحب",
-    price: 210,
-    category: "باقات حب",
-    description: "باقة حمراء متكاملة بتغليف أنيق",
-    image: "https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=900&q=85",
-    badge: "",
+    id: "nuts-4",
+    name: "مشروبات باردة",
+    price: 8,
+    category: "مشروبات",
+    description: "مشروبات منعشة جاهزة للشرب",
+    image: "assets/candy.jpg",
+    badge: "عند الطلب",
+    inStock: true
+  },
+  {
+    id: "nuts-5",
+    name: "شيبس بنكهات",
+    price: 6,
+    category: "شيبس",
+    description: "نكهات محبوبة ومقرمشة لكل الأوقات",
+    image: "assets/candy.jpg",
+    badge: "سعر الباكيت 2 شيكل",
+    inStock: true
+  },
+  {
+    id: "nuts-6",
+    name: "طرد سناكات متكامل",
+    price: 45,
+    category: "عروض وطرود",
+    description: "مكسرات وحلويات ومشروبات في عرض واحد",
+    image: "assets/nuts-hero.jpg",
+    badge: "عرض خاص",
     inStock: true
   }
 ];
@@ -72,15 +72,7 @@ let activeFilter = "الكل";
 function loadProducts() {
   try {
     const saved = localStorage.getItem(PRODUCTS_KEY);
-    if (saved) {
-      const stored = JSON.parse(saved);
-      return stored.map(product => ({
-        ...product,
-        image: product.image === "assets/khaled-showcase.jpg"
-          ? "assets/romantic-bouquet.jpg"
-          : product.image
-      }));
-    }
+    if (saved) return JSON.parse(saved);
   } catch (error) {
     console.warn("تعذر قراءة بيانات المتجر", error);
   }
@@ -179,9 +171,9 @@ document.getElementById("filterTabs").addEventListener("click", event => {
 document.getElementById("customOrder").addEventListener("click", () => {
   const custom = {
     id: "custom",
-    name: "باقة مخصصة",
+    name: "طلب سناكات مخصص",
     price: "السعر حسب الاختيار",
-    image: "assets/hero-bouquet.jpg",
+    image: "assets/nuts-hero.jpg",
     inStock: true
   };
   openCheckout(custom);
@@ -235,8 +227,8 @@ document.getElementById("checkoutForm").addEventListener("submit", event => {
     ? `${activeProduct.price.toLocaleString("ar")} شيكل`
     : activeProduct.price;
 
-  let message = `مرحباً ${STORE_NAME} 🌷، أرغب بطلب:\n`;
-  message += `- الباقة: ${activeProduct.name}\n`;
+  let message = `مرحباً ${STORE_NAME} 🍬، أرغب بطلب:\n`;
+  message += `- الصنف: ${activeProduct.name}\n`;
   message += `- السعر: ${price}\n`;
   if (sender) message += `- المرسل: ${sender}\n`;
   message += `- المستلم: ${recipient} - ${recipientPhone}\n`;
