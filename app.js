@@ -15,12 +15,12 @@ const seedProducts = [
   },
   {
     id: "nuts-2",
-    name: "تشكيلة كاندي",
-    price: 18,
+    name: "سكر فضي",
+    price: 2,
     category: "كاندي وحلويات",
-    description: "حلوى ملونة وسكاكر بنكهات متنوعة",
+    description: "باكيت سكر فاضي، عرض خاص",
     image: "assets/candy.jpg",
-    badge: "جديد",
+    badge: "عرض 2 شيكل",
     inStock: true
   },
   {
@@ -68,11 +68,15 @@ const seedProducts = [
 let products = loadProducts();
 let activeProduct = null;
 let activeFilter = "الكل";
+let cart = {};
 
 function loadProducts() {
   try {
     const saved = localStorage.getItem(PRODUCTS_KEY);
-    if (saved) return JSON.parse(saved);
+    if (saved) {
+      const stored = JSON.parse(saved);
+      if (stored.length && stored[0]?.name === "خلطة مكسرات ملكية") return stored;
+    }
   } catch (error) {
     console.warn("تعذر قراءة بيانات المتجر", error);
   }
@@ -109,16 +113,21 @@ function renderProducts() {
         <p>${escapeHtml(product.description)}</p>
         <div class="product-bottom">
           <div class="price">${Number(product.price).toLocaleString("ar")} <small>شيكل</small></div>
-          <button class="whatsapp-card-button" type="button" data-order="${escapeAttr(product.id)}" ${product.inStock ? "" : "disabled"}>
-            اطلب الآن عبر واتساب
-          </button>
+          <div class="qty-control" data-qty="${escapeAttr(product.id)}">
+            <button type="button" data-minus="${escapeAttr(product.id)}" aria-label="إنقاص الكمية">−</button>
+            <span>${cart[product.id] || 0}</span>
+            <button type="button" data-plus="${escapeAttr(product.id)}" aria-label="زيادة الكمية">+</button>
+          </div>
         </div>
       </div>
     </article>
   `).join("");
 
-  grid.querySelectorAll("[data-order]").forEach(button => {
-    button.addEventListener("click", () => openCheckout(button.dataset.order));
+  grid.querySelectorAll("[data-plus]").forEach(button => {
+    button.addEventListener("click", () => changeCartQuantity(button.dataset.plus, 1));
+  });
+  grid.querySelectorAll("[data-minus]").forEach(button => {
+    button.addEventListener("click", () => changeCartQuantity(button.dataset.minus, -1));
   });
 
   grid.querySelectorAll(".product-card").forEach((card, index) => {
@@ -136,6 +145,50 @@ function escapeHtml(value) {
 function escapeAttr(value) {
   return escapeHtml(value);
 }
+
+function changeCartQuantity(id, delta) {
+  const product = products.find(item => item.id === id);
+  if (!product || !product.inStock) return;
+  cart[id] = Math.max(0, (cart[id] || 0) + delta);
+  if (cart[id] === 0) delete cart[id];
+  updateCart();
+  renderProducts();
+}
+
+function getCartItems() {
+  return Object.entries(cart).map(([id, quantity]) => ({
+    product: products.find(item => item.id === id),
+    quantity
+  })).filter(item => item.product);
+}
+
+function getCartTotal() {
+  return getCartItems().reduce((total, item) =>
+    total + Number(item.product.price) * item.quantity, 0);
+}
+
+function updateCart() {
+  const items = getCartItems();
+  const count = items.reduce((total, item) => total + item.quantity, 0);
+  const bar = document.getElementById("cartBar");
+  document.getElementById("cartCount").textContent = String(count);
+  document.getElementById("cartBarCount").textContent = String(count);
+  document.getElementById("cartBarTotal").textContent = `${getCartTotal().toLocaleString("ar")} شيكل`;
+  bar.classList.toggle("hidden", count === 0);
+}
+
+document.getElementById("cartBar").addEventListener("click", () => {
+  const items = getCartItems();
+  if (!items.length) return;
+  const total = getCartTotal();
+  const cartProduct = {
+    id: "cart",
+    name: `سلة السناكات (${items.length} أصناف)`,
+    price: total,
+    image: "assets/nuts-close.jpg"
+  };
+  openCheckout(cartProduct);
+});
 
 const revealObserver = new IntersectionObserver(entries => {
   entries.forEach(entry => {
@@ -228,16 +281,22 @@ document.getElementById("checkoutForm").addEventListener("submit", event => {
     : activeProduct.price;
 
   let message = `مرحباً ${STORE_NAME} 🍬، أرغب بطلب:\n`;
-  message += `- الصنف: ${activeProduct.name}\n`;
-  message += `- السعر: ${price}\n`;
+  if (activeProduct.id === "cart") {
+    const items = getCartItems();
+    items.forEach(item => {
+      message += `- ${item.product.name}: ${item.quantity} × ${Number(item.product.price).toLocaleString("ar")} شيكل\n`;
+    });
+    message += `- الإجمالي: ${getCartTotal().toLocaleString("ar")} شيكل\n`;
+  } else {
+    message += `- الصنف: ${activeProduct.name}\n`;
+    message += `- السعر: ${price}\n`;
+  }
   if (sender) message += `- المرسل: ${sender}\n`;
   message += `- المستلم: ${recipient} - ${recipientPhone}\n`;
   message += `- عنوان التوصيل: ${address}، ${city}\n`;
   message += `- الموعد: ${delivery}\n`;
   message += `- رسالة الكرت: ${giftMessage || "بدون رسالة"}`;
 
-  document.getElementById("cartCount").textContent =
-    String(Number(document.getElementById("cartCount").textContent) + 1);
   const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
   window.open(url, "_blank", "noopener,noreferrer");
 });
@@ -295,7 +354,7 @@ function renderAdminProducts() {
   });
   container.querySelectorAll("[data-delete]").forEach(button => {
     button.addEventListener("click", () => {
-      if (!confirm("هل تريد حذف هذه الباقة؟")) return;
+      if (!confirm("هل تريد حذف هذا الصنف؟")) return;
       products = products.filter(item => item.id !== button.dataset.delete);
       saveProducts();
     });
@@ -309,7 +368,7 @@ function resetProductForm() {
   const form = document.getElementById("productForm");
   form.reset();
   form.elements.id.value = "";
-  document.getElementById("productFormTitle").textContent = "إضافة باقة جديدة";
+  document.getElementById("productFormTitle").textContent = "إضافة صنف جديد";
   document.getElementById("cancelEdit").classList.add("hidden");
   form.elements.name.focus();
 }
@@ -325,7 +384,7 @@ function editProduct(id) {
   form.elements.description.value = product.description;
   form.elements.image.value = product.image;
   form.elements.badge.value = product.badge || "";
-  document.getElementById("productFormTitle").textContent = "تعديل الباقة";
+  document.getElementById("productFormTitle").textContent = "تعديل الصنف";
   document.getElementById("cancelEdit").classList.remove("hidden");
   form.scrollIntoView({ behavior: "smooth", block: "start" });
 }

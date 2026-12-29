@@ -14,7 +14,7 @@
   <header class="navbar">
     <div class="container nav-inner">
       <a class="brand" href="#top" aria-label="العودة للرئيسية">
-        <span class="brand-mark brand-logo">م</span>
+        <span class="brand-mark brand-logo"><img src="assets/nuts-logo-real.jpg" alt="شعار محمص جوز ولوز"></span>
         <span>
           <strong>محمص جوز ولوز</strong>
           <small>Snacks & Sweets</small>
@@ -51,13 +51,23 @@
         </div>
         <div class="hero-visual">
           <div class="hero-frame">
-            <img src="assets/nuts-hero.jpg" alt="تشكيلة مكسرات محمصة">
+            <img src="assets/nuts-close.jpg" alt="شوكلاتة ومقرمشات محمصة">
           </div>
           <div class="floating-card">
             <span class="floating-icon">♡</span>
             <div><strong>طازج ومحمص</strong><small>مختارات يومية بعناية</small></div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="offer-strip" aria-label="عروض المحل">
+      <div class="container offer-inner">
+        <div>
+          <span>عرض اليوم</span>
+          <strong>باكيت سكر فضي بـ 2 شيكل</strong>
+        </div>
+        <a href="#bouquets">اطلب العرض <span>←</span></a>
       </div>
     </section>
 
@@ -75,10 +85,10 @@
         </div>
         <div class="story-collage reveal">
           <div class="story-main-image">
-            <img src="assets/chocolate.jpg" alt="حلويات وشوكولاتة متنوعة">
+            <img src="assets/nuts-close.jpg" alt="حلويات ومقرمشات متنوعة">
           </div>
           <div class="story-small-image">
-            <img src="assets/candy.jpg" alt="كاندي وحلويات ملونة">
+            <img src="assets/nuts-hero-real.jpg" alt="منتجات المحل">
           </div>
         </div>
       </div>
@@ -184,7 +194,7 @@
     <div class="container footer-grid">
       <div class="footer-brand">
         <div class="brand">
-          <span class="brand-mark brand-logo">م</span>
+          <span class="brand-mark brand-logo"><img src="assets/nuts-logo-real.jpg" alt="شعار محمص جوز ولوز"></span>
           <span><strong>محمص جوز ولوز</strong><small>Snacks & Sweets</small></span>
         </div>
         <p>مكسرات محمصة، كاندي، مشروبات وشيبس، وجاهزين نستقبلكم يومياً.</p>
@@ -209,6 +219,12 @@
       <button class="admin-link" id="adminLink" type="button">لوحة التحكم</button>
     </div>
   </footer>
+
+  <button class="cart-bar hidden" id="cartBar" type="button" aria-label="فتح سلة الطلب">
+    <span><b id="cartBarCount">0</b> أصناف</span>
+    <strong>عرض السلة</strong>
+    <span id="cartBarTotal">0 شيكل</span>
+  </button>
 
   <div class="modal" id="checkoutModal" aria-hidden="true">
     <div class="modal-backdrop" data-close-modal></div>
