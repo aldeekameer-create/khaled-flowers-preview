@@ -3,306 +3,212 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#FAF9F6">
-  <title>محمص جوز ولوز | المكسرات والحلويات والسناكات</title>
+  <meta name="theme-color" content="#FFF8E8">
+  <title>محمص جوز ولوز</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a class="brand" href="#top" aria-label="العودة للرئيسية">
-        <span class="brand-mark brand-logo"><img src="assets/nuts-logo-real.jpg" alt="شعار محمص جوز ولوز"></span>
-        <span>
-          <strong>محمص جوز ولوز</strong>
-          <small>Snacks & Sweets</small>
-        </span>
-      </a>
-      <nav class="nav-links" aria-label="التنقل الرئيسي">
-        <a class="active" href="#top">الرئيسية</a>
-        <a href="#bouquets">المنتجات</a>
-        <a href="#how">كيف تطلب</a>
-        <a href="#footer">تواصل معنا</a>
-      </nav>
-      <button class="cart-button" type="button" aria-label="طلباتي">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 8h11l-1 11h-9l-1-11Zm3-3a2.5 2.5 0 0 1 5 0v3h-5V5Z"/></svg>
-        <span id="cartCount">0</span>
-      </button>
-    </div>
+  <header class="topbar">
+    <a class="store-brand" href="#top" aria-label="الرئيسية">
+      <span class="brand-logo"><img src="assets/nuts-logo-real.jpg" alt="محمص جوز ولوز"></span>
+      <span>
+        <strong id="storeName">محمص جوز ولوز</strong>
+        <small id="storeSubtitle">مكسرات • حلويات • مشروبات • سناكات</small>
+      </span>
+    </a>
+    <nav class="main-nav" aria-label="التنقل">
+      <a class="active" href="#top">الرئيسية</a>
+      <a href="#categories">الأقسام</a>
+      <a href="#shop">المنتجات</a>
+      <a href="#about">عن المحل</a>
+    </nav>
+    <button class="header-cart" id="headerCart" type="button" aria-label="السلة">
+      <span class="cart-icon">السلة</span>
+      <b id="headerCartCount">0</b>
+    </button>
   </header>
 
   <main id="top">
     <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-content">
-          <span class="eyebrow reveal">كل السناكات اللي بتحبها</span>
-          <h1 class="reveal">طعم أحلى<br><em>في كل مناسبة</em></h1>
-          <p class="reveal">مكسرات محمصة، كاندي، مشروبات وشبس متنوع، جاهز لتختار بهجة اليوم.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#bouquets">تصفح المنتجات <span>←</span></a>
-            <button class="button button-secondary" id="customOrder" type="button">اطلب طلباً خاصاً</button>
-          </div>
-          <div class="trust-row">
-            <span><b>+963</b> متابع على فيسبوك</span>
-            <span><b>جاهزين</b> نستقبلكم يومياً</span>
-          </div>
+      <div class="hero-copy">
+        <span class="hero-kicker" id="heroKicker">اختيارات طازجة لكل مزاج</span>
+        <h1 id="heroTitle">أحلى لحظاتك تبدأ<br><em>من السناك</em></h1>
+        <p id="heroText">مكسرات محمصة، شوكولاتة، كاندي ومشروبات باردة والعروض الحالية من المحل.</p>
+        <div class="hero-actions">
+          <a class="primary-action" href="#shop">تسوق الآن <span>←</span></a>
+          <a class="secondary-action" href="#categories">استكشف الأقسام</a>
         </div>
-        <div class="hero-visual">
-          <div class="hero-frame">
-            <img src="assets/offer-chocolate-real.jpg" alt="عرض شوكولاتة عمار المنشور في المحل">
-          </div>
-          <div class="floating-card">
-            <span class="floating-icon">♡</span>
-            <div><strong>طازج ومحمص</strong><small>مختارات يومية بعناية</small></div>
-          </div>
-        </div>
+      </div>
+      <div class="hero-product">
+        <div class="hero-sun"></div>
+        <img id="heroImage" src="assets/offer-sugar-real.jpg" alt="عرض المحل">
+        <span class="hero-price" id="heroPrice">عرض اليوم<br><strong>من 1 شيكل</strong></span>
       </div>
     </section>
 
-    <section class="offer-strip" aria-label="عروض المحل">
-      <div class="container offer-inner">
+    <section class="ticker" aria-label="عروض سريعة">
+      <div class="ticker-track">
+        <span>سكر فضي — 2 شيكل</span><i>•</i>
+        <span>عصير أرضي — 1.5 شيكل</span><i>•</i>
+        <span>شوكلاته عمار — 1 شيكل</span><i>•</i>
+        <span>الاصبع — 1.5 شيكل</span>
+      </div>
+    </section>
+
+    <section class="categories section" id="categories">
+      <div class="section-heading">
         <div>
-          <span>عرض اليوم</span>
-          <strong>سكر فضي 2 شيكل • عصير 1.5 شيكل • شوكولاتة عمار 1 شيكل</strong>
+          <span>تسوق حسب الرغبة</span>
+          <h2>اكتشف الأقسام</h2>
         </div>
-        <a href="#bouquets">اطلب العرض <span>←</span></a>
+        <p>اختيار سريع للكميات والعروض المفضلة</p>
       </div>
+      <div class="category-grid" id="categoryGrid"></div>
     </section>
 
-    <section class="story section" id="story">
-      <div class="container story-grid">
-        <div class="story-content reveal">
-          <span class="eyebrow">عن محمص جوز ولوز</span>
-          <h2>كل السناكات اللي بتحبها<br><em>بمكان واحد</em></h2>
-          <p>من رام الله، نوفر المكسرات المحمصة والحلوى والمشروبات والشيبس بتشكيلة تناسب كل الأوقات والأوقات الاجتماعية.</p>
-          <div class="story-stats">
-            <div><strong>963</strong><span>متابع على فيسبوك</span></div>
-            <div><strong>طازج</strong><span>يومياً</span></div>
-            <div><strong>متنوع</strong><span>لكل الأذواق</span></div>
-          </div>
+    <section class="shop section" id="shop">
+      <div class="section-heading shop-heading">
+        <div>
+          <span>من رفوف المحل إليك</span>
+          <h2>المنتجات والعروض</h2>
         </div>
-        <div class="story-collage reveal">
-          <div class="story-main-image">
-            <img src="assets/offer-sugar-real.jpg" alt="عرض سكر فضي المنشور في المحل">
-          </div>
-          <div class="story-small-image">
-            <img src="assets/offer-juice-real.jpg" alt="عرض العصير المنشور في المحل">
-          </div>
+        <div class="search-wrap">
+          <input id="productSearch" type="search" placeholder="ابحث عن منتج..." aria-label="البحث عن منتج">
         </div>
       </div>
-    </section>
-
-    <section class="occasion-services section" aria-label="فئات المحل">
-      <div class="container">
-        <div class="section-heading centered reveal">
-          <div>
-            <span class="eyebrow">اختيارات لكل مزاج</span>
-            <h2>تشكيلة تلبي كل الرغبات</h2>
-          </div>
-        </div>
-        <div class="service-grid">
-          <article class="service-card reveal">
-            <span>١</span>
-            <div>
-              <h3>مكسرات محمصة</h3>
-              <p>جوز ولوز وفستق وخلطات محمصة بطعم طازج.</p>
-            </div>
-          </article>
-          <article class="service-card reveal">
-            <span>٢</span>
-            <div>
-              <h3>كاندي وحلويات</h3>
-              <p>حلوى ملونة وسكاكر وأطايب لكل مناسبة.</p>
-            </div>
-          </article>
-          <article class="service-card reveal">
-            <span>٣</span>
-            <div>
-              <h3>مشروبات باردة</h3>
-              <p>مشروبات منعشة ومفيدة للشرب في أي وقت.</p>
-            </div>
-          </article>
-          <article class="service-card reveal">
-            <span>٤</span>
-            <div>
-              <h3>شيبس وعروض</h3>
-              <p>نكهات مختلفة وعروض سريعة بأسعار مناسبة.</p>
-            </div>
-          </article>
-        </div>
+      <div class="filter-row" id="filterRow">
+        <button class="active" data-filter="الكل" type="button">الكل</button>
+        <button data-filter="عروض اليوم" type="button">عروض اليوم</button>
+        <button data-filter="مكسرات" type="button">مكسرات</button>
+        <button data-filter="كاندي وحلويات" type="button">كاندي وحلويات</button>
+        <button data-filter="مشروبات" type="button">مشروبات</button>
+        <button data-filter="شيبس" type="button">شيبس</button>
       </div>
+      <div class="product-grid" id="productGrid"></div>
     </section>
 
-    <section class="catalog section" id="bouquets">
-      <div class="container">
-        <div class="section-heading reveal">
-          <div>
-            <span class="eyebrow">اختياراتنا المميزة</span>
-            <h2>الأصناف الأكثر رواجاً</h2>
-          </div>
-          <p>اختيارات طازجة وبأسعار واضحة</p>
-        </div>
-
-        <div class="filter-tabs reveal" id="filterTabs" role="tablist" aria-label="تصنيف المنتجات">
-          <button class="active" data-filter="الكل" type="button">الكل</button>
-          <button data-filter="مكسرات" type="button">مكسرات</button>
-          <button data-filter="كاندي وحلويات" type="button">كاندي وحلويات</button>
-          <button data-filter="مشروبات" type="button">مشروبات</button>
-          <button data-filter="شيبس" type="button">شيبس</button>
-          <button data-filter="عروض وطرود" type="button">عروض وطرود</button>
-        </div>
-
-        <div class="product-grid" id="productGrid"></div>
+    <section class="about section" id="about">
+      <div class="about-media">
+        <img id="aboutImage" src="assets/offer-juice-real.jpg" alt="عروض المحل">
+        <div class="about-badge"><strong>963+</strong><span>متابع على فيسبوك</span></div>
       </div>
-    </section>
-
-    <section class="how section" id="how">
-      <div class="container">
-        <div class="section-heading centered reveal">
-          <div>
-            <span class="eyebrow">بخطوات بسيطة</span>
-            <h2>كيف تطلب؟</h2>
-          </div>
-        </div>
-        <div class="steps">
-          <article class="step">
-            <span class="step-number">1</span>
-            <div class="step-icon">✿</div>
-            <h3>اختر صنفك المفضل</h3>
-            <p>تصفح المكسرات والحلويات والمشروبات واختر ما تحبه.</p>
-          </article>
-          <article class="step">
-            <span class="step-number">2</span>
-            <div class="step-icon">✉</div>
-            <h3>أضف بيانات الاستلام</h3>
-            <p>اكتب اسم المستلم والعنوان وملاحظة الطلب بكل سهولة.</p>
-          </article>
-          <article class="step">
-            <span class="step-number">3</span>
-            <div class="step-icon">✓</div>
-            <h3>أكّد عبر واتساب</h3>
-            <p>أرسل الطلب مباشرة وسنقوم بتأكيده معك.</p>
-          </article>
+      <div class="about-copy">
+        <span>محمص جوز ولوز</span>
+        <h2 id="aboutTitle">كل السناكات اللي بتحبها<br>بمكان واحد</h2>
+        <p id="aboutText">مكسرات وكاندي ومشروبات وشيبس وعروض يومية، جاهزين نستقبلكم في رام الله.</p>
+        <div class="about-info">
+          <div><small>الموقع</small><strong>رام الله، فلسطين</strong></div>
+          <div><small>ساعات العمل</small><strong>يومياً 9 صباحاً - 10 مساءً</strong></div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer id="footer">
-    <div class="container footer-grid">
-      <div class="footer-brand">
-        <div class="brand">
-          <span class="brand-mark brand-logo"><img src="assets/nuts-logo-real.jpg" alt="شعار محمص جوز ولوز"></span>
-          <span><strong>محمص جوز ولوز</strong><small>Snacks & Sweets</small></span>
-        </div>
-        <p>مكسرات محمصة، كاندي، مشروبات وشيبس، وجاهزين نستقبلكم يومياً.</p>
+  <footer>
+    <div class="footer-main">
+      <div>
+        <strong id="footerName">محمص جوز ولوز</strong>
+        <p>مكسرات، حلويات، مشروبات وسناكات للعائلة والأصدقاء.</p>
       </div>
       <div>
-        <h3>ساعات العمل</h3>
-        <p>يومياً من 9 صباحاً إلى 10 مساءً</p>
-      </div>
-      <div>
-        <h3>موقعنا</h3>
-        <p>رام الله، فلسطين</p>
-      </div>
-      <div>
-        <h3>تابعنا</h3>
-        <div class="socials">
-          <a href="https://www.facebook.com/profile.php?id=61576425305292&locale=ar_AR" target="_blank" rel="noopener noreferrer" aria-label="فيسبوك">f</a>
-        </div>
+        <span>تابعنا</span>
+        <a id="facebookLink" href="https://www.facebook.com/profile.php?id=61576425305292&locale=ar_AR" target="_blank" rel="noopener noreferrer">فيسبوك</a>
       </div>
     </div>
-    <div class="container footer-bottom">
-      <span>© 2026 محمص جوز ولوز. جميع الحقوق محفوظة</span>
-      <button class="admin-link" id="adminLink" type="button">لوحة التحكم</button>
-    </div>
+    <div class="footer-bottom">© 2026 محمص جوز ولوز</div>
   </footer>
 
-  <button class="cart-bar hidden" id="cartBar" type="button" aria-label="فتح سلة الطلب">
-    <span><b id="cartBarCount">0</b> أصناف</span>
+  <button class="floating-cart hidden" id="floatingCart" type="button">
+    <span><b id="floatingCount">0</b> أصناف</span>
     <strong>عرض السلة</strong>
-    <span id="cartBarTotal">0 شيكل</span>
+    <span id="floatingTotal">0 شيكل</span>
   </button>
 
   <div class="modal" id="checkoutModal" aria-hidden="true">
-    <div class="modal-backdrop" data-close-modal></div>
-    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
-      <button class="modal-close" type="button" data-close-modal aria-label="إغلاق">×</button>
-      <h2 id="checkoutTitle">إتمام الطلب</h2>
-      <div class="checkout-summary" id="checkoutSummary"></div>
+    <div class="modal-backdrop" data-close-checkout></div>
+    <div class="modal-card">
+      <button class="close-modal" type="button" data-close-checkout aria-label="إغلاق">×</button>
+      <h2>إتمام الطلب</h2>
+      <div class="cart-review" id="cartReview"></div>
       <form id="checkoutForm">
-        <div class="form-grid">
-          <label>اسم المُرسِل <small>(اختياري)</small><input name="sender" autocomplete="name"></label>
-          <label>اسم المستلم <b>*</b><input name="recipient" required></label>
-          <label>رقم هاتف المستلم <b>*</b><input name="recipientPhone" type="tel" required dir="ltr"></label>
-          <label>المدينة <b>*</b><input name="city" required></label>
-          <label class="wide">عنوان التوصيل بالتفصيل <b>*</b><textarea name="address" rows="2" required></textarea></label>
-          <label class="wide">موعد التوصيل <b>*</b>
-            <select name="deliveryTime" id="deliveryTime" required>
-              <option value="اليوم">اليوم</option>
-              <option value="غداً">غداً</option>
-              <option value="تاريخ محدد">تاريخ محدد</option>
-            </select>
-          </label>
-          <label class="wide date-field hidden" id="dateField">التاريخ المحدد <b>*</b><input name="specificDate" type="date"></label>
-          <label class="wide">رسالة الإهداء<textarea name="giftMessage" rows="3" placeholder="اكتب كلماتك الجميلة هنا..."></textarea></label>
-        </div>
-        <button class="whatsapp-button" type="submit">
-          <span>إرسال الطلب عبر واتساب</span>
-          <span class="whatsapp-icon">◉</span>
-        </button>
+        <label>الاسم<input name="name" autocomplete="name" required></label>
+        <label>رقم الهاتف<input name="phone" type="tel" inputmode="tel" required></label>
+        <label>العنوان<textarea name="address" rows="2" placeholder="المدينة والشارع والتفاصيل" required></textarea></label>
+        <label>ملاحظة للطلب<textarea name="note" rows="2" placeholder="مثال: بدون مذاق حار"></textarea></label>
+        <button class="send-order" type="submit">إرسال الطلب عبر واتساب</button>
       </form>
     </div>
   </div>
 
   <div class="modal" id="adminModal" aria-hidden="true">
     <div class="modal-backdrop" data-close-admin></div>
-    <div class="admin-panel" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
-      <button class="modal-close" type="button" data-close-admin aria-label="إغلاق">×</button>
-      <div id="loginView" class="login-view">
-        <div class="admin-lock">⌑</div>
-        <h2 id="adminTitle">لوحة التحكم</h2>
-        <p>أدخل كلمة المرور للدخول</p>
+    <div class="admin-card">
+      <button class="close-modal" type="button" data-close-admin aria-label="إغلاق">×</button>
+      <section id="adminLogin" class="admin-login">
+        <div class="lock-mark">إدارة</div>
+        <h2>لوحة التحكم</h2>
+        <p>كلمة المرور افتراضياً: 1234</p>
         <form id="loginForm">
-          <input id="passwordInput" type="password" inputmode="numeric" placeholder="كلمة المرور" required>
-          <span class="login-error" id="loginError"></span>
-          <button class="button button-primary" type="submit">دخول</button>
+          <input id="adminPassword" type="password" inputmode="numeric" placeholder="كلمة المرور" required>
+          <button type="submit">دخول</button>
         </form>
-      </div>
-      <div id="dashboardView" class="dashboard hidden">
-        <div class="dashboard-header">
-          <div><span class="eyebrow">لوحة الإدارة</span><h2>إدارة المنتجات</h2></div>
-          <button class="button button-primary" id="showAddForm" type="button">+ إضافة صنف</button>
+      </section>
+
+      <section id="adminDashboard" class="admin-dashboard hidden">
+        <div class="admin-head">
+          <div><span>لوحة التحكم</span><h2>إدارة المتجر</h2></div>
+          <button id="addProduct" type="button">+ إضافة منتج</button>
         </div>
-        <div class="dashboard-layout">
-          <form id="productForm" class="product-form">
-            <h3 id="productFormTitle">إضافة صنف جديد</h3>
+        <div class="admin-tabs">
+          <button class="active" type="button" data-admin-tab="products">المنتجات</button>
+          <button type="button" data-admin-tab="settings">معلومات الموقع</button>
+        </div>
+        <div id="productsAdmin" class="admin-panel">
+          <form id="productForm" class="product-editor">
+            <h3 id="productEditorTitle">إضافة منتج</h3>
             <input type="hidden" name="id">
-            <label>اسم الصنف<input name="name" required></label>
-            <label>السعر (شيكل)<input name="price" type="number" min="1" required></label>
-            <label>التصنيف
+            <label>اسم المنتج<input name="name" required></label>
+            <label>السعر<input name="price" type="number" min="0" step="0.5" required></label>
+            <label>القسم
               <select name="category" required>
-                <option>مكسرات</option><option>كاندي وحلويات</option><option>مشروبات</option>
-                <option>شيبس</option><option>عروض وطرود</option>
+                <option>مكسرات</option>
+                <option>كاندي وحلويات</option>
+                <option>مشروبات</option>
+                <option>شيبس</option>
+                <option>عروض اليوم</option>
               </select>
             </label>
             <label>الوصف<textarea name="description" rows="2" required></textarea></label>
-            <label>رابط الصورة<input name="image" type="url" placeholder="https://..." required></label>
-            <label>أو ارفع صورة<input name="imageFile" type="file" accept="image/*"></label>
-            <label>شارة <input name="badge" placeholder="مثال: الأكثر طلباً"></label>
-            <div class="form-actions">
-              <button class="button button-primary" type="submit">حفظ الصنف</button>
-              <button class="button button-secondary hidden" id="cancelEdit" type="button">إلغاء</button>
+            <label>رابط الصورة<input name="image" type="url" placeholder="https://..."></label>
+            <label>أو رفع صورة<input name="imageFile" type="file" accept="image/*"></label>
+            <label>شارة صغيرة<input name="badge" placeholder="عرض خاص"></label>
+            <div class="editor-actions">
+              <button type="submit">حفظ المنتج</button>
+              <button id="cancelProduct" type="button" class="secondary">إلغاء</button>
             </div>
           </form>
           <div class="admin-products" id="adminProducts"></div>
         </div>
-      </div>
+        <div id="settingsAdmin" class="admin-panel hidden">
+          <form id="settingsForm" class="settings-editor">
+            <label>اسم المتجر<input name="storeName"></label>
+            <label>النص تحت الاسم<input name="storeSubtitle"></label>
+            <label>عنوان الصفحة الرئيسية<input name="heroTitle"></label>
+            <label>نص الصفحة الرئيسية<textarea name="heroText" rows="3"></textarea></label>
+            <label>رقم واتساب الدولي<input name="whatsapp" placeholder="97059XXXXXXX"></label>
+            <label>رابط صفحة الفيسبوك<input name="facebook" type="url"></label>
+            <label>رابط صورة القسم الرئيسي<input name="heroImage" type="url"></label>
+            <button type="submit">حفظ معلومات الموقع</button>
+          </form>
+        </div>
+      </section>
     </div>
   </div>
 
+  <button class="admin-entry" id="adminEntry" type="button" aria-label="إدارة المحل">إدارة</button>
   <script src="app.js"></script>
 </body>
 </html>

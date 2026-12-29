@@ -1,85 +1,54 @@
-const WHATSAPP_NUMBER = "97059XXXXXXX";
-const STORE_NAME = "محمص جوز ولوز";
-const PRODUCTS_KEY = "nuts_sweets_products";
+const STORE_KEY = "mahmast_store_settings";
+const PRODUCTS_KEY = "mahmast_store_products";
+
+const defaultSettings = {
+  storeName: "محمص جوز ولوز",
+  storeSubtitle: "مكسرات • حلويات • مشروبات • سناكات",
+  heroTitle: "أحلى لحظاتك تبدأ من السناك",
+  heroText: "مكسرات محمصة، شوكولاتة، كاندي ومشروبات باردة والعروض الحالية من المحل.",
+  heroKicker: "اختيارات طازجة لكل مزاج",
+  heroImage: "assets/offer-sugar-real.jpg",
+  whatsapp: "97059XXXXXXX",
+  facebook: "https://www.facebook.com/profile.php?id=61576425305292&locale=ar_AR"
+};
 
 const seedProducts = [
-  {
-    id: "offer-1",
-    name: "سكر فضي",
-    price: 2,
-    category: "كاندي وحلويات",
-    description: "الباكيت بسعر عرض",
-    image: "assets/offer-sugar-real.jpg",
-    badge: "عرض المحل",
-    inStock: true
-  },
-  {
-    id: "offer-2",
-    name: "عصير أرضي",
-    price: 1.5,
-    category: "مشروبات",
-    description: "بالنكهتين، العرض من شيكلين إلى شيكل ونصف",
-    image: "assets/offer-juice-real.jpg",
-    badge: "عرض خاص",
-    inStock: true
-  },
-  {
-    id: "offer-3",
-    name: "شوكلاته عمار",
-    price: 1,
-    category: "كاندي وحلويات",
-    description: "الشوكولاتة فقط بشيكل واحد",
-    image: "assets/offer-chocolate-real.jpg",
-    badge: "عرض اليوم",
-    inStock: true
-  },
-  {
-    id: "offer-4",
-    name: "الاصبع",
-    price: 1.5,
-    category: "مشروبات",
-    description: "عرض الاصبع بسعر شيكل ونصف",
-    image: "assets/offer-finger-real.jpg",
-    badge: "عرض المحل",
-    inStock: true
-  },
-  {
-    id: "nuts-5",
-    name: "شيبس مقرمش",
-    price: 6,
-    category: "شيبس",
-    description: "تشكيلة مقرمشات بطعم مميز",
-    image: "assets/chips.jpg",
-    badge: "شيبس",
-    inStock: true
-  },
-  {
-    id: "nuts-6",
-    name: "طرد سناكات متكامل",
-    price: 45,
-    category: "عروض وطرود",
-    description: "مكسرات وحلويات ومشروبات في عرض واحد",
-    image: "assets/nuts-basket.jpg",
-    badge: "عرض خاص",
-    inStock: true
-  }
+  { id:"o-sugar", name:"سكر فضي", price:2, category:"عروض اليوم", description:"الباكيت بسعر العرض", image:"assets/offer-sugar-real.jpg", badge:"عرض المحل", inStock:true },
+  { id:"o-juice", name:"عصير أرضي", price:1.5, category:"عروض اليوم", description:"العرض بالنكهتين", image:"assets/offer-juice-real.jpg", badge:"عرض خاص", inStock:true },
+  { id:"o-ammar", name:"شوكلاته عمار", price:1, category:"عروض اليوم", description:"قطعة واحدة فقط بشيكل واحد", image:"assets/offer-chocolate-real.jpg", badge:"عرض اليوم", inStock:true },
+  { id:"o-finger", name:"اصبع شوكولاتة", price:1.5, category:"عروض اليوم", description:"عرض الاصبع حسب المنشور", image:"assets/offer-finger-real.jpg", badge:"عرض المحل", inStock:true },
+  { id:"nuts-1", name:"مكسرات مشكلة", price:25, category:"مكسرات", description:"تشكيلة مميزة من المكسرات المحمصة", image:"assets/category-nuts.jpg", badge:"مختارة بعناية", inStock:true },
+  { id:"candy-1", name:"كاندي ملون", price:12, category:"كاندي وحلويات", description:"حلوى ملونة بنكهات متنوعة", image:"assets/category-candy.jpg", badge:"جديد", inStock:true },
+  { id:"drink-1", name:"مشروبات باردة", price:3, category:"مشروبات", description:"اختيارات منعشة للجو الحار", image:"assets/category-drinks.jpg", badge:"بارد", inStock:true },
+  { id:"chips-1", name:"شيبس وعجينة مقرمشة", price:6, category:"شيبس", description:"نكهات مقرمشة جاهزة للمشاركة", image:"assets/category-chips.jpg", badge:"الأكثر طلباً", inStock:true }
 ];
 
+const categories = [
+  { name:"مكسرات", image:"assets/category-nuts.jpg", subtitle:"محمص ومختلط" },
+  { name:"كاندي وحلويات", image:"assets/category-candy.jpg", subtitle:"ألوان ونكهات" },
+  { name:"مشروبات", image:"assets/category-drinks.jpg", subtitle:"باردة ومنعشة" },
+  { name:"شيبس", image:"assets/category-chips.jpg", subtitle:"مقرمشات خفيفة" }
+];
+
+let settings = loadSettings();
 let products = loadProducts();
-let activeProduct = null;
 let activeFilter = "الكل";
 let cart = {};
+
+function loadSettings() {
+  try {
+    const saved = localStorage.getItem(STORE_KEY);
+    return saved ? { ...defaultSettings, ...JSON.parse(saved) } : defaultSettings;
+  } catch (_) {
+    return defaultSettings;
+  }
+}
 
 function loadProducts() {
   try {
     const saved = localStorage.getItem(PRODUCTS_KEY);
-    if (saved) {
-      const stored = JSON.parse(saved);
-      if (stored.length && stored[0]?.id?.startsWith("offer-")) return stored;
-    }
-  } catch (error) {
-    console.warn("تعذر قراءة بيانات المتجر", error);
-  }
+    if (saved) return JSON.parse(saved);
+  } catch (_) {}
   localStorage.setItem(PRODUCTS_KEY, JSON.stringify(seedProducts));
   return seedProducts;
 }
@@ -90,286 +59,217 @@ function saveProducts() {
   renderAdminProducts();
 }
 
-function renderProducts() {
-  const grid = document.getElementById("productGrid");
-  const visible = products.filter(product =>
-    activeFilter === "الكل" || product.category === activeFilter
-  );
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#039;"
+  })[char]);
+}
 
+function applySettings() {
+  document.getElementById("storeName").textContent = settings.storeName;
+  document.getElementById("footerName").textContent = settings.storeName;
+  document.getElementById("storeSubtitle").textContent = settings.storeSubtitle;
+  document.getElementById("heroKicker").textContent = settings.heroKicker || "اختيارات طازجة لكل مزاج";
+  document.getElementById("heroTitle").innerHTML = escapeHTML(settings.heroTitle).replace(/\n/g, "<br>");
+  document.getElementById("heroText").textContent = settings.heroText;
+  document.getElementById("heroImage").src = settings.heroImage;
+  document.getElementById("facebookLink").href = settings.facebook;
+  document.title = settings.storeName;
+}
+
+function renderCategories() {
+  const grid = document.getElementById("categoryGrid");
+  grid.innerHTML = categories.map(category => `
+    <button class="category-card" type="button" data-category="${escapeHTML(category.name)}">
+      <img src="${escapeHTML(category.image)}" alt="${escapeHTML(category.name)}">
+      <span>${escapeHTML(category.name)}<small>${escapeHTML(category.subtitle)}</small></span>
+    </button>
+  `).join("");
+  grid.querySelectorAll("[data-category]").forEach(button => {
+    button.addEventListener("click", () => {
+      activeFilter = button.dataset.category;
+      document.querySelectorAll("#filterRow button").forEach(tab =>
+        tab.classList.toggle("active", tab.dataset.filter === activeFilter));
+      renderProducts();
+      document.getElementById("shop").scrollIntoView({ behavior:"smooth" });
+    });
+  });
+}
+
+function renderProducts() {
+  const query = (document.getElementById("productSearch")?.value || "").trim();
+  const grid = document.getElementById("productGrid");
+  const visible = products.filter(product => {
+    const matchesCategory = activeFilter === "الكل" ||
+      (activeFilter === "عروض اليوم" ? product.category === "عروض اليوم" : product.category === activeFilter);
+    const matchesSearch = !query || `${product.name} ${product.description} ${product.category}`.includes(query);
+    return matchesCategory && matchesSearch;
+  });
   if (!visible.length) {
-    grid.innerHTML = '<div class="empty-state">لا توجد باقات في هذا التصنيف حالياً</div>';
+    grid.innerHTML = '<div class="empty-state">لا توجد منتجات مطابقة</div>';
     return;
   }
-
   grid.innerHTML = visible.map(product => `
     <article class="product-card">
       <div class="product-image">
-        <img src="${escapeAttr(product.image)}" alt="${escapeHtml(product.name)}" loading="lazy">
-        ${product.badge && product.inStock ? `<span class="product-badge">${escapeHtml(product.badge)}</span>` : ""}
-        ${!product.inStock ? '<span class="product-badge sold">نفذت الكمية</span>' : ""}
+        <img src="${escapeHTML(product.image)}" alt="${escapeHTML(product.name)}" loading="lazy">
+        ${product.badge ? `<span class="product-badge ${product.inStock ? "" : "sold-badge"}">${escapeHTML(product.inStock ? product.badge : "نفذت الكمية")}</span>` : ""}
       </div>
       <div class="product-info">
-        <h3>${escapeHtml(product.name)}</h3>
-        <p>${escapeHtml(product.description)}</p>
-        <div class="product-bottom">
+        <h3>${escapeHTML(product.name)}</h3>
+        <p>${escapeHTML(product.description)}</p>
+        <div class="product-foot">
           <div class="price">${Number(product.price).toLocaleString("ar")} <small>شيكل</small></div>
-          <div class="qty-control" data-qty="${escapeAttr(product.id)}">
-            <button type="button" data-minus="${escapeAttr(product.id)}" aria-label="إنقاص الكمية">−</button>
+          <div class="quantity">
+            <button type="button" data-minus="${escapeHTML(product.id)}" aria-label="إنقاص الكمية">−</button>
             <span>${cart[product.id] || 0}</span>
-            <button type="button" data-plus="${escapeAttr(product.id)}" aria-label="زيادة الكمية">+</button>
+            <button type="button" data-plus="${escapeHTML(product.id)}" aria-label="زيادة الكمية">+</button>
           </div>
         </div>
       </div>
     </article>
   `).join("");
-
-  grid.querySelectorAll("[data-plus]").forEach(button => {
-    button.addEventListener("click", () => changeCartQuantity(button.dataset.plus, 1));
-  });
-  grid.querySelectorAll("[data-minus]").forEach(button => {
-    button.addEventListener("click", () => changeCartQuantity(button.dataset.minus, -1));
-  });
-
-  grid.querySelectorAll(".product-card").forEach((card, index) => {
-    card.style.transitionDelay = `${Math.min(index * 70, 280)}ms`;
-    cardObserver.observe(card);
-  });
+  grid.querySelectorAll("[data-plus]").forEach(button =>
+    button.addEventListener("click", () => changeQuantity(button.dataset.plus, 1)));
+  grid.querySelectorAll("[data-minus]").forEach(button =>
+    button.addEventListener("click", () => changeQuantity(button.dataset.minus, -1)));
 }
 
-function escapeHtml(value) {
-  return String(value).replace(/[&<>"']/g, char => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
-  })[char]);
-}
-
-function escapeAttr(value) {
-  return escapeHtml(value);
-}
-
-function changeCartQuantity(id, delta) {
+function changeQuantity(id, delta) {
   const product = products.find(item => item.id === id);
   if (!product || !product.inStock) return;
   cart[id] = Math.max(0, (cart[id] || 0) + delta);
-  if (cart[id] === 0) delete cart[id];
+  if (!cart[id]) delete cart[id];
   updateCart();
   renderProducts();
 }
 
-function getCartItems() {
+function cartItems() {
   return Object.entries(cart).map(([id, quantity]) => ({
     product: products.find(item => item.id === id),
     quantity
   })).filter(item => item.product);
 }
 
-function getCartTotal() {
-  return getCartItems().reduce((total, item) =>
-    total + Number(item.product.price) * item.quantity, 0);
+function cartTotal() {
+  return cartItems().reduce((sum, item) => sum + Number(item.product.price) * item.quantity, 0);
 }
 
 function updateCart() {
-  const items = getCartItems();
-  const count = items.reduce((total, item) => total + item.quantity, 0);
-  const bar = document.getElementById("cartBar");
-  document.getElementById("cartCount").textContent = String(count);
-  document.getElementById("cartBarCount").textContent = String(count);
-  document.getElementById("cartBarTotal").textContent = `${getCartTotal().toLocaleString("ar")} شيكل`;
-  bar.classList.toggle("hidden", count === 0);
+  const items = cartItems();
+  const count = items.reduce((sum, item) => sum + item.quantity, 0);
+  document.getElementById("headerCartCount").textContent = count;
+  document.getElementById("floatingCount").textContent = count;
+  document.getElementById("floatingTotal").textContent = `${cartTotal().toLocaleString("ar")} شيكل`;
+  document.getElementById("floatingCart").classList.toggle("hidden", count === 0);
 }
 
-document.getElementById("cartBar").addEventListener("click", () => {
-  const items = getCartItems();
+function openCheckout() {
+  const items = cartItems();
   if (!items.length) return;
-  const total = getCartTotal();
-  const cartProduct = {
-    id: "cart",
-    name: `سلة السناكات (${items.length} أصناف)`,
-    price: total,
-    image: "assets/nuts-close.jpg"
-  };
-  openCheckout(cartProduct);
-});
-
-const revealObserver = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (!entry.isIntersecting) return;
-    entry.target.classList.add("visible");
-    revealObserver.unobserve(entry.target);
-  });
-}, { threshold: 0.14 });
-
-document.querySelectorAll(".reveal").forEach(element => revealObserver.observe(element));
-
-const cardObserver = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (!entry.isIntersecting) return;
-    entry.target.classList.add("card-visible");
-    cardObserver.unobserve(entry.target);
-  });
-}, { threshold: 0.12 });
-
-window.addEventListener("scroll", () => {
-  document.querySelector(".navbar").classList.toggle("scrolled", window.scrollY > 24);
-}, { passive: true });
-
-document.getElementById("filterTabs").addEventListener("click", event => {
-  const button = event.target.closest("button[data-filter]");
-  if (!button) return;
-  activeFilter = button.dataset.filter;
-  document.querySelectorAll("#filterTabs button").forEach(tab => tab.classList.remove("active"));
-  button.classList.add("active");
-  renderProducts();
-});
-
-document.getElementById("customOrder").addEventListener("click", () => {
-  const custom = {
-    id: "custom",
-    name: "طلب سناكات مخصص",
-    price: "السعر حسب الاختيار",
-    image: "assets/nuts-hero.jpg",
-    inStock: true
-  };
-  openCheckout(custom);
-});
-
-function openCheckout(productOrId) {
-  const product = typeof productOrId === "string"
-    ? products.find(item => item.id === productOrId)
-    : productOrId;
-  if (!product) return;
-  activeProduct = product;
-  document.getElementById("checkoutSummary").innerHTML = `
-    <img src="${escapeAttr(product.image)}" alt="${escapeHtml(product.name)}">
-    <div><strong>${escapeHtml(product.name)}</strong><span>${typeof product.price === "number" ? `${product.price.toLocaleString("ar")} شيكل` : escapeHtml(product.price)}</span></div>
+  document.getElementById("cartReview").innerHTML = `
+    ${items.map(item => `<div class="cart-review-row"><span>${escapeHTML(item.product.name)} × ${item.quantity}</span><strong>${(Number(item.product.price) * item.quantity).toLocaleString("ar")} شيكل</strong></div>`).join("")}
+    <div class="cart-review-row"><span>الإجمالي</span><strong>${cartTotal().toLocaleString("ar")} شيكل</strong></div>
   `;
   document.getElementById("checkoutModal").classList.add("open");
-  document.getElementById("checkoutModal").setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
 }
 
-function closeCheckout() {
-  document.getElementById("checkoutModal").classList.remove("open");
-  document.getElementById("checkoutModal").setAttribute("aria-hidden", "true");
+function closeModals() {
+  document.querySelectorAll(".modal.open").forEach(modal => modal.classList.remove("open"));
   document.body.style.overflow = "";
 }
 
-document.querySelectorAll("[data-close-modal]").forEach(element => element.addEventListener("click", closeCheckout));
+document.getElementById("headerCart").addEventListener("click", openCheckout);
+document.getElementById("floatingCart").addEventListener("click", openCheckout);
+document.querySelectorAll("[data-close-checkout]").forEach(element =>
+  element.addEventListener("click", closeModals));
 
-document.getElementById("deliveryTime").addEventListener("change", event => {
-  const dateField = document.getElementById("dateField");
-  const dateInput = dateField.querySelector("input");
-  const isSpecific = event.target.value === "تاريخ محدد";
-  dateField.classList.toggle("hidden", !isSpecific);
-  dateInput.required = isSpecific;
-  if (isSpecific) dateInput.min = new Date().toISOString().split("T")[0];
+document.getElementById("productSearch").addEventListener("input", renderProducts);
+document.getElementById("filterRow").addEventListener("click", event => {
+  const button = event.target.closest("[data-filter]");
+  if (!button) return;
+  activeFilter = button.dataset.filter;
+  document.querySelectorAll("#filterRow button").forEach(tab => tab.classList.toggle("active", tab === button));
+  renderProducts();
 });
 
 document.getElementById("checkoutForm").addEventListener("submit", event => {
   event.preventDefault();
-  if (!activeProduct) return;
   const data = new FormData(event.currentTarget);
-  const sender = data.get("sender")?.trim();
-  const recipient = data.get("recipient").trim();
-  const recipientPhone = data.get("recipientPhone").trim();
-  const city = data.get("city").trim();
-  const address = data.get("address").trim();
-  let delivery = data.get("deliveryTime");
-  if (delivery === "تاريخ محدد") delivery = data.get("specificDate");
-  const giftMessage = data.get("giftMessage").trim();
-  const price = typeof activeProduct.price === "number"
-    ? `${activeProduct.price.toLocaleString("ar")} شيكل`
-    : activeProduct.price;
-
-  let message = `مرحباً ${STORE_NAME} 🍬، أرغب بطلب:\n`;
-  if (activeProduct.id === "cart") {
-    const items = getCartItems();
-    items.forEach(item => {
-      message += `- ${item.product.name}: ${item.quantity} × ${Number(item.product.price).toLocaleString("ar")} شيكل\n`;
-    });
-    message += `- الإجمالي: ${getCartTotal().toLocaleString("ar")} شيكل\n`;
-  } else {
-    message += `- الصنف: ${activeProduct.name}\n`;
-    message += `- السعر: ${price}\n`;
-  }
-  if (sender) message += `- المرسل: ${sender}\n`;
-  message += `- المستلم: ${recipient} - ${recipientPhone}\n`;
-  message += `- عنوان التوصيل: ${address}، ${city}\n`;
-  message += `- الموعد: ${delivery}\n`;
-  message += `- رسالة الكرت: ${giftMessage || "بدون رسالة"}`;
-
-  const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-  window.open(url, "_blank", "noopener,noreferrer");
+  const items = cartItems();
+  let message = `مرحباً ${settings.storeName} 🍬، أرغب بطلب:\n`;
+  items.forEach(item => {
+    message += `- ${item.product.name}: ${item.quantity} × ${Number(item.product.price).toLocaleString("ar")} شيكل\n`;
+  });
+  message += `- الإجمالي: ${cartTotal().toLocaleString("ar")} شيكل\n`;
+  message += `- الاسم: ${data.get("name")}\n`;
+  message += `- الهاتف: ${data.get("phone")}\n`;
+  message += `- العنوان: ${data.get("address")}\n`;
+  if (data.get("note")) message += `- ملاحظة: ${data.get("note")}\n`;
+  window.open(`https://wa.me/${settings.whatsapp}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
 });
 
+// Simple beginner-friendly admin
 const adminModal = document.getElementById("adminModal");
-document.getElementById("adminLink").addEventListener("click", () => {
+document.getElementById("adminEntry").addEventListener("click", () => {
   adminModal.classList.add("open");
-  adminModal.setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
 });
-document.querySelectorAll("[data-close-admin]").forEach(element => element.addEventListener("click", closeAdmin));
-function closeAdmin() {
-  adminModal.classList.remove("open");
-  adminModal.setAttribute("aria-hidden", "true");
-  document.body.style.overflow = "";
-}
+document.querySelectorAll("[data-close-admin]").forEach(element =>
+  element.addEventListener("click", closeModals));
 
 document.getElementById("loginForm").addEventListener("submit", event => {
   event.preventDefault();
-  const password = document.getElementById("passwordInput").value;
-  if (password === "1234") {
-    document.getElementById("loginView").classList.add("hidden");
-    document.getElementById("dashboardView").classList.remove("hidden");
-    document.getElementById("passwordInput").value = "";
-    document.getElementById("loginError").textContent = "";
+  if (document.getElementById("adminPassword").value === "1234") {
+    document.getElementById("adminLogin").classList.add("hidden");
+    document.getElementById("adminDashboard").classList.remove("hidden");
+    fillSettingsForm();
     renderAdminProducts();
   } else {
-    document.getElementById("loginError").textContent = "كلمة المرور غير صحيحة";
+    alert("كلمة المرور غير صحيحة");
   }
+});
+
+document.querySelectorAll("[data-admin-tab]").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll("[data-admin-tab]").forEach(tab => tab.classList.remove("active"));
+    button.classList.add("active");
+    document.getElementById("productsAdmin").classList.toggle("hidden", button.dataset.adminTab !== "products");
+    document.getElementById("settingsAdmin").classList.toggle("hidden", button.dataset.adminTab !== "settings");
+  });
 });
 
 function renderAdminProducts() {
   const container = document.getElementById("adminProducts");
   container.innerHTML = products.map(product => `
-    <article class="admin-product">
-      <img src="${escapeAttr(product.image)}" alt="">
-      <div><strong>${escapeHtml(product.name)}</strong><span>${Number(product.price).toLocaleString("ar")} شيكل • ${escapeHtml(product.category)}</span></div>
+    <article class="admin-row">
+      <img src="${escapeHTML(product.image)}" alt="">
+      <div><strong>${escapeHTML(product.name)}</strong><span>${Number(product.price).toLocaleString("ar")} شيكل • ${escapeHTML(product.category)}</span></div>
       <div class="admin-actions">
-        <button class="toggle ${product.inStock ? "on" : ""}" type="button" data-toggle="${escapeAttr(product.id)}" title="${product.inStock ? "متوفر" : "نفذت الكمية"}" aria-label="تبديل التوفر"></button>
-        <button type="button" data-edit="${escapeAttr(product.id)}" title="تعديل">✎</button>
-        <button type="button" data-delete="${escapeAttr(product.id)}" title="حذف">⌫</button>
+        <button type="button" data-edit="${escapeHTML(product.id)}" title="تعديل">✎</button>
+        <button type="button" data-delete="${escapeHTML(product.id)}" title="حذف">×</button>
       </div>
     </article>
   `).join("");
-
-  container.querySelectorAll("[data-toggle]").forEach(button => {
+  container.querySelectorAll("[data-edit]").forEach(button =>
+    button.addEventListener("click", () => editProduct(button.dataset.edit)));
+  container.querySelectorAll("[data-delete]").forEach(button =>
     button.addEventListener("click", () => {
-      const product = products.find(item => item.id === button.dataset.toggle);
-      product.inStock = !product.inStock;
+      if (!confirm("حذف هذا المنتج؟")) return;
+      products = products.filter(product => product.id !== button.dataset.delete);
       saveProducts();
-    });
-  });
-  container.querySelectorAll("[data-edit]").forEach(button => {
-    button.addEventListener("click", () => editProduct(button.dataset.edit));
-  });
-  container.querySelectorAll("[data-delete]").forEach(button => {
-    button.addEventListener("click", () => {
-      if (!confirm("هل تريد حذف هذا الصنف؟")) return;
-      products = products.filter(item => item.id !== button.dataset.delete);
-      saveProducts();
-    });
-  });
+    }));
 }
 
-document.getElementById("showAddForm").addEventListener("click", resetProductForm);
-document.getElementById("cancelEdit").addEventListener("click", resetProductForm);
+document.getElementById("addProduct").addEventListener("click", resetProductForm);
+document.getElementById("cancelProduct").addEventListener("click", resetProductForm);
 
 function resetProductForm() {
   const form = document.getElementById("productForm");
   form.reset();
   form.elements.id.value = "";
-  document.getElementById("productFormTitle").textContent = "إضافة صنف جديد";
-  document.getElementById("cancelEdit").classList.add("hidden");
+  document.getElementById("productEditorTitle").textContent = "إضافة منتج";
   form.elements.name.focus();
 }
 
@@ -384,24 +284,19 @@ function editProduct(id) {
   form.elements.description.value = product.description;
   form.elements.image.value = product.image;
   form.elements.badge.value = product.badge || "";
-  document.getElementById("productFormTitle").textContent = "تعديل الصنف";
-  document.getElementById("cancelEdit").classList.remove("hidden");
-  form.scrollIntoView({ behavior: "smooth", block: "start" });
+  document.getElementById("productEditorTitle").textContent = "تعديل المنتج";
 }
 
 document.getElementById("productForm").addEventListener("submit", async event => {
   event.preventDefault();
   const form = event.currentTarget;
   const data = new FormData(form);
-  let image = data.get("image").trim();
+  let image = data.get("image")?.trim();
   const file = data.get("imageFile");
-
-  if (file && file.size) {
-    image = await readFileAsDataUrl(file);
-  }
-
+  if (file && file.size) image = await readFile(file);
+  if (!image) image = "assets/category-candy.jpg";
   const id = data.get("id");
-  const productData = {
+  const product = {
     id: id || `product-${Date.now()}`,
     name: data.get("name").trim(),
     price: Number(data.get("price")),
@@ -409,31 +304,45 @@ document.getElementById("productForm").addEventListener("submit", async event =>
     description: data.get("description").trim(),
     image,
     badge: data.get("badge").trim(),
-    inStock: id ? products.find(item => item.id === id)?.inStock ?? true : true
+    inStock: true
   };
-
-  if (id) {
-    products = products.map(item => item.id === id ? productData : item);
-  } else {
-    products.unshift(productData);
-  }
+  products = id ? products.map(item => item.id === id ? product : item) : [product, ...products];
   saveProducts();
   resetProductForm();
 });
 
-function readFileAsDataUrl(file) {
+function readFile(file) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => resolve(reader.result);
-    reader.onerror = () => reject(new Error("تعذر قراءة الصورة"));
+    reader.onerror = reject;
     reader.readAsDataURL(file);
   });
 }
 
-document.addEventListener("keydown", event => {
-  if (event.key !== "Escape") return;
-  closeCheckout();
-  closeAdmin();
+function fillSettingsForm() {
+  const form = document.getElementById("settingsForm");
+  Object.keys(defaultSettings).forEach(key => {
+    if (form.elements[key]) form.elements[key].value = settings[key] || "";
+  });
+}
+
+document.getElementById("settingsForm").addEventListener("submit", event => {
+  event.preventEventDefault();
+  const data = new FormData(event.currentTarget);
+  Object.keys(defaultSettings).forEach(key => {
+    if (data.get(key)) settings[key] = data.get(key).trim();
+  });
+  localStorage.setItem(STORE_KEY, JSON.stringify(settings));
+  applySettings();
+  alert("تم حفظ معلومات الموقع");
 });
 
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeModals();
+});
+
+applySettings();
+renderCategories();
 renderProducts();
+updateCart();
