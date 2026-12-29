@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://aldeekameer-create.github.io/khaled-flowers-preview/sitemap.xml
